@@ -3,400 +3,1713 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ANMA Odontologia — Planejamento Estratégico</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+<title>ANMA Odontologia | Planejamento Estratégico para Escala com Tráfego Pago</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
---bg:#08090c;--bg2:#0e1017;--bg3:#141620;
---surface:#1a1d2b;--surface2:#21253a;
---gold:#c8a55e;--gold2:#dfc07a;--gold3:#f5e6c3;
---gold-dim:rgba(200,165,94,.08);--gold-line:rgba(200,165,94,.12);
---text:#e8e6e1;--text2:#9d9a93;--text3:#5c5a55;--white:#fff;
---green:#5eb88a;--green-dim:rgba(94,184,138,.1);
---blue:#5b8def;
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --gold: #C4A265;
+  --gold-light: #D4B87A;
+  --gold-dark: #A8884E;
+  --cream: #FAF7F2;
+  --cream-dark: #F0EBE2;
+  --charcoal: #1A1A1A;
+  --charcoal-light: #2D2D2D;
+  --text: #3A3532;
+  --text-light: #6B6560;
+  --white: #FFFFFF;
+  --bg-section: #FDFCFA;
+  --border: rgba(196, 162, 101, 0.2);
+  --blue: #1967D2;
+  --yellow-tag: #B8860B;
+  --red: #C5221F;
 }
-html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--surface2) var(--bg)}
-body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-::selection{background:var(--gold);color:var(--bg)}
-body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")}
-::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--surface2);border-radius:10px}::-webkit-scrollbar-thumb:hover{background:var(--gold)}
-.wrap{max-width:900px;margin:0 auto;padding:0 32px}
-@media(max-width:600px){.wrap{padding:0 20px}}
 
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:80px 0;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 20%,rgba(200,165,94,.06) 0%,transparent 70%),radial-gradient(ellipse 50% 80% at 20% 80%,rgba(91,141,239,.03) 0%,transparent 60%)}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--gold-line) 1px,transparent 1px),linear-gradient(90deg,var(--gold-line) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 70% 50% at 50% 50%,black,transparent);-webkit-mask-image:radial-gradient(ellipse 70% 50% at 50% 50%,black,transparent);opacity:.3}
-.hero-line{position:absolute;top:0;left:50%;width:1px;height:120px;background:linear-gradient(to bottom,transparent,var(--gold),transparent)}
-.hero .wrap{position:relative;z-index:2}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:48px;opacity:0;animation:fadeUp .8s .3s forwards}
-.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--gold)}
-.hero h1{font-size:clamp(36px,7vw,72px);font-weight:800;line-height:1;letter-spacing:-2px;margin-bottom:32px;opacity:0;animation:fadeUp .8s .5s forwards}
-.hero h1 .thin{font-weight:200;color:var(--text2)}.hero h1 .gold{color:var(--gold)}
-.hero-p{font-size:17px;font-weight:300;color:var(--text2);max-width:480px;line-height:1.8;margin-bottom:56px;opacity:0;animation:fadeUp .8s .7s forwards}
-.hero-stats{display:flex;gap:48px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .9s forwards}
-.hero-stat .num{font-size:clamp(28px,5vw,44px);font-weight:700;color:var(--white);letter-spacing:-1px;line-height:1}
-.hero-stat .num .unit{font-size:.5em;color:var(--gold);font-weight:400}
-.hero-stat .lbl{font-size:11px;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:2px;margin-top:8px}
-.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp .8s 1.2s forwards}
-.hero-scroll span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text3)}
-.scroll-line{width:1px;height:40px;background:var(--surface2);position:relative;overflow:hidden}
-.scroll-line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:50%;background:var(--gold);animation:scrollDown 2s infinite}
-@keyframes scrollDown{0%{top:-50%}100%{top:150%}}
-@keyframes fadeUp{to{opacity:1;transform:none}}
+html { scroll-behavior: smooth; }
 
-.s{padding:120px 0;position:relative}.s-dark{background:var(--bg2)}
-.s-num{font-size:120px;font-weight:800;color:var(--gold-dim);line-height:1;letter-spacing:-4px;margin-bottom:-20px}
-.s-label{display:inline-flex;align-items:center;gap:10px;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
-.s-label::before{content:'';width:24px;height:1px;background:var(--gold)}
-.s-title{font-size:clamp(28px,4.5vw,42px);font-weight:700;letter-spacing:-1px;line-height:1.15;color:var(--white);margin-bottom:16px}
-.s-desc{font-size:16px;font-weight:300;color:var(--text2);max-width:540px;line-height:1.8;margin-bottom:48px}
+body {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
 
-.rv{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.16,1,.3,1)}
-.rv.show{opacity:1;transform:none}.rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}
+/* ===== NAV ===== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(26,26,26,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(196,162,101,0.3);
+  transition: transform 0.4s ease;
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 16px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600; color: var(--gold); letter-spacing: 2px;
+}
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  color: rgba(255,255,255,0.7); text-decoration: none;
+  font-size: 12px; font-weight: 400; letter-spacing: 1px; text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
 
-.card{background:var(--surface);border:1px solid rgba(255,255,255,.04);border-radius:20px;padding:36px;position:relative;overflow:hidden;transition:border-color .4s,transform .4s}
-.card:hover{border-color:var(--gold-line);transform:translateY(-2px)}
-.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold-line),transparent)}
-.card-glow{position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle at center,var(--gold-dim),transparent 60%);pointer-events:none;opacity:0;transition:opacity .6s}
-.card:hover .card-glow{opacity:1}
-.card h3{font-size:20px;font-weight:600;color:var(--white);margin-bottom:12px;letter-spacing:-.3px}
-.card p{font-size:15px;font-weight:300;color:var(--text2);line-height:1.8}
-.card-tag{display:inline-block;padding:4px 14px;border-radius:100px;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px}
-.card-tag.t-navy{background:rgba(91,141,239,.1);color:var(--blue)}.card-tag.t-gold{background:var(--gold-dim);color:var(--gold)}.card-tag.t-green{background:var(--green-dim);color:var(--green)}
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: var(--charcoal);
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -40%; right: -15%;
+  width: 900px; height: 900px;
+  background: radial-gradient(circle, rgba(196,162,101,0.07) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
 
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:48px 0}
-@media(max-width:700px){.pillars{grid-template-columns:1fr}}
-.pillar{background:var(--surface);border:1px solid rgba(255,255,255,.04);border-radius:20px;padding:36px 28px;text-align:center;position:relative;overflow:hidden;transition:all .4s}
-.pillar:hover{border-color:var(--gold-line);transform:translateY(-4px)}
-.pillar-icon{width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 20px}
-.pillar:nth-child(1) .pillar-icon{background:rgba(91,141,239,.1)}.pillar:nth-child(2) .pillar-icon{background:var(--gold-dim)}.pillar:nth-child(3) .pillar-icon{background:var(--green-dim)}
-.pillar h4{font-size:18px;font-weight:600;color:var(--white);margin-bottom:8px}
-.pillar p{font-size:13px;font-weight:300;color:var(--text2);line-height:1.7}
-.pillar-accent{position:absolute;bottom:0;left:0;right:0;height:2px}
-.pillar:nth-child(1) .pillar-accent{background:linear-gradient(90deg,transparent,var(--blue),transparent)}.pillar:nth-child(2) .pillar-accent{background:linear-gradient(90deg,transparent,var(--gold),transparent)}.pillar:nth-child(3) .pillar-accent{background:linear-gradient(90deg,transparent,var(--green),transparent)}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; padding: 140px 40px 100px;
+  position: relative; z-index: 2;
+  text-align: center;
+}
 
-.funnel{margin:48px 0}
-.funnel-step{display:grid;grid-template-columns:56px 1fr;gap:24px;margin-bottom:40px;position:relative}
-.funnel-step::after{content:'';position:absolute;left:27px;top:60px;bottom:-40px;width:1px;background:linear-gradient(to bottom,var(--gold-line),transparent)}
-.funnel-step:last-child::after{display:none}
-.funnel-dot{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;background:var(--surface);border:1px solid var(--gold-line);color:var(--gold);position:relative;z-index:2}
-.funnel-body h4{font-size:19px;font-weight:600;color:var(--white);margin-bottom:6px;letter-spacing:-.3px}
-.funnel-body .ftags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.funnel-body p{font-size:15px;font-weight:300;color:var(--text2);line-height:1.8}
-.hook-box{margin-top:20px;padding:24px;background:var(--bg);border:1px solid rgba(255,255,255,.04);border-radius:16px;position:relative}
-.hook-box::before{content:'';position:absolute;top:0;left:24px;right:24px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-line),transparent)}
-.hook-box h5{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
-.hook-box li{list-style:none;padding:8px 0 8px 20px;position:relative;font-size:14px;font-weight:300;color:var(--text);line-height:1.6;border-bottom:1px solid rgba(255,255,255,.03)}
-.hook-box li:last-child{border-bottom:none}
-.hook-box li::before{content:'›';position:absolute;left:0;color:var(--gold);font-weight:600;font-size:16px}
+.hero-top-label {
+  font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+  color: rgba(255,255,255,0.35); margin-bottom: 24px; font-weight: 400;
+}
 
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0}
-@media(max-width:600px){.cgrid{grid-template-columns:1fr}}
-.ctype{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid rgba(255,255,255,.04);border-radius:16px;padding:24px;transition:border-color .3s}
-.ctype:hover{border-color:var(--gold-line)}
-.ctype-icon{width:44px;height:44px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--bg)}
-.ctype h5{font-size:14px;font-weight:600;color:var(--white);margin-bottom:4px}
-.ctype p{font-size:12px;font-weight:300;color:var(--text3);line-height:1.6}
+.hero-logo-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 400; color: var(--gold);
+  letter-spacing: 6px; text-transform: uppercase; margin-bottom: 40px;
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+}
+.hero-logo-text::before, .hero-logo-text::after {
+  content: ''; width: 60px; height: 1px; background: rgba(196,162,101,0.3);
+}
 
-.tl{margin:48px 0}
-.tl-item{display:grid;grid-template-columns:72px 1fr;gap:20px;margin-bottom:24px}
-.tl-week{width:72px;height:72px;border-radius:18px;background:var(--surface);border:1px solid var(--gold-line);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.tl-week .n{font-size:24px;font-weight:700;color:var(--white);line-height:1}.tl-week .l{font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text3)}
-.tl-body{background:var(--surface);border:1px solid rgba(255,255,255,.04);border-radius:16px;padding:24px}
-.tl-body h4{font-size:16px;font-weight:600;color:var(--white);margin-bottom:6px}
-.tl-body p{font-size:14px;font-weight:300;color:var(--text2);line-height:1.7}
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 5vw, 68px); font-weight: 300; line-height: 1.08;
+  color: var(--white); margin-bottom: 28px; max-width: 900px; margin-left: auto; margin-right: auto;
+}
+.hero h1 strong { font-weight: 600; color: var(--gold); }
 
-.invest-split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:40px 0}
-@media(max-width:600px){.invest-split{grid-template-columns:1fr}}
-.invest-card{background:var(--surface);border:1px solid rgba(255,255,255,.04);border-radius:20px;padding:36px;text-align:center;position:relative;overflow:hidden}
-.invest-card .pct{font-size:48px;font-weight:200;color:var(--gold);line-height:1;margin-bottom:4px}
-.invest-card .val{font-size:28px;font-weight:700;color:var(--white);margin-bottom:4px}
-.invest-card .lbl{font-size:12px;font-weight:400;color:var(--text3);text-transform:uppercase;letter-spacing:2px}
+.hero-sub {
+  font-size: 17px; color: rgba(255,255,255,0.5); line-height: 1.7;
+  margin-bottom: 56px; font-weight: 300; max-width: 620px; margin-left: auto; margin-right: auto;
+}
 
-.phone-wrap{display:flex;justify-content:center;padding:40px 0}
-.phone{width:320px;background:var(--bg);border-radius:32px;border:2px solid var(--surface2);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.03)}
-.phone-top{height:32px;background:var(--surface);display:flex;align-items:center;justify-content:center;gap:6px}
-.phone-top .dot{width:6px;height:6px;border-radius:50%;background:var(--text3)}
-.phone-hdr{background:#0a1f1c;padding:14px 16px;display:flex;align-items:center;gap:12px}
-.phone-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#a08040);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--bg)}
-.phone-nm{font-size:14px;font-weight:600;color:var(--white)}.phone-st{font-size:10px;color:rgba(255,255,255,.4)}
-.phone-chat{background:#0b1210;padding:16px 10px;min-height:340px;display:flex;flex-direction:column;gap:6px}
-.msg{max-width:80%;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5}
-.msg.in{background:#1a2c27;align-self:flex-start;border-bottom-left-radius:4px;color:var(--text)}
-.msg.out{background:#0d4a3a;align-self:flex-end;border-bottom-right-radius:4px;color:var(--text)}
-.msg .t{font-size:9px;color:var(--text3);text-align:right;margin-top:4px}
+.hero-metrics {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  max-width: 900px; margin: 0 auto 56px;
+}
+.hero-metric {
+  text-align: center; padding: 28px 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(196,162,101,0.15); border-radius: 8px;
+}
+.hero-metric-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px; font-weight: 600; color: var(--gold);
+}
+.hero-metric-label {
+  font-size: 10px; color: rgba(255,255,255,0.45);
+  text-transform: uppercase; letter-spacing: 1.5px; margin-top: 6px;
+}
 
-.tabs-wrap{margin-bottom:32px}
-.tabs-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-.tabs-nav::-webkit-scrollbar{display:none}
-.tbtn{flex-shrink:0;padding:10px 22px;border:1px solid var(--surface2);border-radius:100px;background:transparent;font-family:'Poppins',sans-serif;font-size:12px;font-weight:500;color:var(--text3);cursor:pointer;transition:all .3s;white-space:nowrap}
-.tbtn:hover{color:var(--text);border-color:var(--text3)}
-.tbtn.on{background:var(--gold);border-color:var(--gold);color:var(--bg);font-weight:600}
-.tab-p{display:none}.tab-p.on{display:block;animation:tabIn .4s ease}
-@keyframes tabIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero-scope {
+  display: flex; justify-content: center; gap: 32px; flex-wrap: wrap;
+}
+.hero-scope-item {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: rgba(255,255,255,0.55); font-weight: 300;
+}
+.hero-scope-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+}
 
-.math{background:var(--surface);border:1px solid rgba(255,255,255,.04);border-radius:24px;padding:48px 40px;margin:48px 0;position:relative;overflow:hidden}
-.math::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0%,var(--gold-dim),transparent 60%);pointer-events:none}
-.math h3{font-size:22px;font-weight:600;color:var(--white);margin-bottom:32px;letter-spacing:-.3px;position:relative}
-.math-row{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.04);position:relative}
-.math-row:last-child{border-bottom:none;padding-top:24px}
-.math-row .ml{font-size:15px;font-weight:300;color:var(--text2)}.math-row .mv{font-size:16px;font-weight:600;color:var(--white);text-align:right}
-.math-row .mv.gold{color:var(--gold);font-size:22px;font-weight:700}.math-row .mv.green{color:var(--green)}
+/* ===== SECTION BASE ===== */
+.section { padding: 120px 40px; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  display: inline-block; font-size: 11px; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 16px; font-weight: 600;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 48px); font-weight: 400; line-height: 1.2;
+  color: var(--charcoal); margin-bottom: 20px;
+}
+.section-desc {
+  font-size: 16px; color: var(--text-light); line-height: 1.7;
+  max-width: 640px; font-weight: 300;
+}
 
-.bars{margin:40px 0}
-.bar-row{display:flex;align-items:center;gap:16px;margin-bottom:16px}
-.bar-lbl{width:80px;font-size:11px;font-weight:500;color:var(--text3);text-align:right;text-transform:uppercase;letter-spacing:1px;flex-shrink:0}
-.bar-track{flex:1;height:40px;background:var(--bg);border-radius:10px;overflow:hidden}
-.bar-fill{height:100%;border-radius:10px;display:flex;align-items:center;padding:0 16px;font-size:13px;font-weight:600;transition:width 1.5s cubic-bezier(.16,1,.3,1)}
-.bar-fill.inv{background:var(--surface2);color:var(--text2);width:0}.bar-fill.inv.show{width:4%;min-width:90px}
-.bar-fill.ret{background:linear-gradient(90deg,var(--gold),#d4a030);color:var(--bg);width:0}.bar-fill.ret.show{width:100%}
+/* ===== INSTAGRAM ANALYSIS ===== */
+.insta-section { background: var(--white); }
 
-.roi-block{background:linear-gradient(135deg,#0e1220,#141830);border:1px solid var(--gold-line);border-radius:24px;padding:56px 40px;text-align:center;margin:40px 0;position:relative;overflow:hidden}
-.roi-block::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,rgba(200,165,94,.08),transparent 60%)}
-.roi-label{font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--text3);margin-bottom:12px;position:relative}
-.roi-num{font-size:clamp(56px,12vw,96px);font-weight:800;background:linear-gradient(135deg,var(--gold),var(--gold3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;position:relative;letter-spacing:-3px}
-.roi-sub{font-size:15px;font-weight:300;color:var(--text2);margin-top:12px;position:relative}
-.roi-sub strong{color:var(--gold);font-weight:600}
+.insta-header {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+  margin-bottom: 64px;
+}
 
-.g-section{background:var(--bg2);border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04)}
-.g-card{background:var(--surface);border:1px solid rgba(255,255,255,.04);border-radius:20px;padding:32px;margin-bottom:16px}
-.g-card h4{font-size:17px;font-weight:600;color:var(--gold2);margin-bottom:10px}
-.g-card p{font-size:14px;font-weight:300;color:var(--text2);line-height:1.8}
-.g-check{list-style:none;margin:16px 0}
-.g-check li{padding:12px 0 12px 28px;position:relative;font-size:14px;font-weight:300;color:var(--text);border-bottom:1px solid rgba(255,255,255,.03)}
-.g-check li:last-child{border-bottom:none}
-.g-check li::before{content:'';position:absolute;left:0;top:16px;width:14px;height:14px;border-radius:4px;border:1.5px solid var(--gold);background:var(--gold-dim)}
-.g-check li::after{content:'✓';position:absolute;left:2px;top:13px;font-size:10px;color:var(--gold);font-weight:700}
+.insta-profile-card {
+  background: var(--cream); border-radius: 16px; padding: 40px;
+  border: 1px solid var(--border);
+}
+.insta-profile-top {
+  display: flex; align-items: center; gap: 20px; margin-bottom: 24px;
+}
+.insta-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 24px;
+  color: var(--white); font-weight: 600;
+}
+.insta-handle {
+  font-size: 18px; font-weight: 600; color: var(--charcoal);
+}
+.insta-cat {
+  font-size: 13px; color: var(--text-light); font-weight: 300;
+}
 
-.exec{background:var(--surface);border:1px solid rgba(255,255,255,.04);border-radius:24px;padding:48px;margin:48px 0;position:relative;overflow:hidden}
-.exec::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent,var(--gold))}
-.exec-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-@media(max-width:600px){.exec-grid{grid-template-columns:1fr}}
-.exec-col h4{font-size:10px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--gold-line)}
-.exec-col li{list-style:none;padding:8px 0;font-size:14px;font-weight:300;color:var(--text2);display:flex;align-items:center;gap:10px}
-.exec-col li::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold);flex-shrink:0}
+.insta-stats {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-bottom: 24px;
+}
+.insta-stat { text-align: center; }
+.insta-stat-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 600; color: var(--charcoal);
+}
+.insta-stat-lbl {
+  font-size: 11px; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px;
+}
 
-.closer{text-align:center;padding:120px 32px;position:relative}
-.closer::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 60%,rgba(200,165,94,.04),transparent)}
-.closer h2{font-size:clamp(24px,4.5vw,38px);font-weight:700;color:var(--white);line-height:1.3;letter-spacing:-.5px;margin-bottom:16px;position:relative}
-.closer h2 .gold{color:var(--gold)}
-.closer p{font-size:15px;font-weight:300;color:var(--text3);position:relative}
+.insta-highlights {
+  display: flex; flex-direction: column; gap: 12px;
+}
+.insta-highlight {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 14px; color: var(--text); line-height: 1.5;
+}
+.insta-highlight-icon {
+  width: 24px; height: 24px; border-radius: 6px;
+  background: rgba(196,162,101,0.12); display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0;
+  font-size: 12px;
+}
 
-.footer{text-align:center;padding:40px;border-top:1px solid rgba(255,255,255,.04)}
-.footer .f-brand{font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--text3)}
-.footer .f-sub{font-size:11px;color:var(--text3);opacity:.5;margin-top:4px}
+.insta-analysis-text h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 500; color: var(--charcoal); margin-bottom: 20px;
+}
+.insta-analysis-text p {
+  font-size: 15px; color: var(--text-light); line-height: 1.8; font-weight: 300;
+  margin-bottom: 16px;
+}
+.insta-analysis-text p strong { color: var(--text); font-weight: 500; }
 
-.dvd{height:1px;margin:0 auto;max-width:200px;background:linear-gradient(90deg,transparent,var(--gold-line),transparent)}
-.sep{display:flex;align-items:center;gap:16px;margin:60px 0}
-.sep::before,.sep::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.04)}
-.sep .sep-icon{width:36px;height:36px;border-radius:10px;background:var(--surface);border:1px solid rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;font-size:14px}
+/* Instagram Grid Preview */
+.insta-grid-section { margin-top: 48px; }
+.insta-grid-title {
+  font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 24px; text-align: center;
+}
 
-.conserv{background:var(--bg);border:1px solid rgba(255,255,255,.06);border-left:2px solid var(--green);border-radius:0 16px 16px 0;padding:28px 32px;margin:32px 0}
-.conserv h4{font-size:16px;font-weight:600;color:var(--green);margin-bottom:8px}
-.conserv p{font-size:14px;font-weight:300;color:var(--text2);line-height:1.8}
+.insta-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+  border-radius: 16px; overflow: hidden;
+}
+.insta-grid-item {
+  aspect-ratio: 9/16; background-size: cover; background-position: center;
+  position: relative; overflow: hidden; border-radius: 4px;
+  transition: transform 0.4s ease;
+}
+.insta-grid-item:hover { transform: scale(1.03); z-index: 2; }
+.insta-grid-item::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
+}
+.insta-grid-label {
+  position: absolute; bottom: 12px; left: 12px; right: 12px;
+  font-size: 10px; color: white; font-weight: 500;
+  letter-spacing: 0.5px; z-index: 3; line-height: 1.4;
+}
+
+/* ===== PUBLICOS / AUDIENCE ===== */
+.audience-section { background: var(--charcoal); color: var(--white); }
+.audience-section .section-title { color: var(--white); }
+.audience-section .section-desc { color: rgba(255,255,255,0.5); }
+
+.audience-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 64px;
+}
+.audience-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(196,162,101,0.15);
+  border-radius: 12px; padding: 36px; transition: all 0.4s;
+}
+.audience-card:hover { border-color: rgba(196,162,101,0.4); background: rgba(196,162,101,0.05); }
+
+.audience-card-header {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+}
+.audience-card-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.aud-icon-1 { background: rgba(25,103,210,0.2); }
+.aud-icon-2 { background: rgba(184,134,11,0.2); }
+.aud-icon-3 { background: rgba(197,34,31,0.2); }
+.aud-icon-4 { background: rgba(46,125,50,0.2); }
+
+.audience-card-header h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 500; color: var(--white);
+}
+.audience-card p {
+  font-size: 14px; color: rgba(255,255,255,0.5); line-height: 1.7; font-weight: 300;
+  margin-bottom: 20px;
+}
+.audience-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.audience-tag {
+  padding: 5px 14px; border-radius: 100px;
+  font-size: 11px; font-weight: 500; letter-spacing: 0.5px;
+  background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.6);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.audience-geo {
+  margin-top: 48px; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(196,162,101,0.15); border-radius: 16px; padding: 48px;
+}
+.audience-geo-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; color: var(--white); margin-bottom: 24px; font-weight: 500;
+}
+.geo-zones {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+}
+.geo-zone {
+  text-align: center; padding: 24px; border-radius: 10px;
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+}
+.geo-zone-radius {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px; font-weight: 600; color: var(--gold);
+}
+.geo-zone-label {
+  font-size: 12px; color: rgba(255,255,255,0.5); text-transform: uppercase;
+  letter-spacing: 1px; margin-top: 4px; margin-bottom: 12px;
+}
+.geo-zone-areas {
+  font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.6; font-weight: 300;
+}
+
+/* ===== PILARES ===== */
+.pillars-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px;
+}
+.pillar-card {
+  padding: 40px; border-radius: 16px; border: 1px solid var(--border);
+  background: var(--white); text-align: center; transition: all 0.4s;
+}
+.pillar-card:hover { transform: translateY(-6px); box-shadow: 0 24px 80px rgba(0,0,0,0.06); }
+.pillar-icon {
+  width: 64px; height: 64px; border-radius: 16px;
+  background: rgba(196,162,101,0.1); display: flex;
+  align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 28px;
+}
+.pillar-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 500; color: var(--charcoal); margin-bottom: 12px;
+}
+.pillar-card p {
+  font-size: 14px; color: var(--text-light); line-height: 1.7; font-weight: 300;
+}
+
+/* ===== FUNNEL ===== */
+.funnel-section { background: var(--white); }
+
+.funnel-stages {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  margin-top: 64px; position: relative;
+}
+.funnel-stage {
+  padding: 48px 40px; position: relative;
+  border: 1px solid var(--border); transition: all 0.4s;
+}
+.funnel-stage:hover { background: rgba(196,162,101,0.03); }
+.funnel-stage-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px; font-weight: 300; color: rgba(196,162,101,0.2); line-height: 1; margin-bottom: 16px;
+}
+.funnel-stage-tag {
+  display: inline-block; padding: 4px 14px; border-radius: 100px;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 600; margin-bottom: 20px;
+}
+.tag-blue { background: #E8F0FE; color: var(--blue); }
+.tag-yellow { background: #FEF7E0; color: var(--yellow-tag); }
+.tag-red { background: #FCE8E6; color: var(--red); }
+.funnel-stage h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 500; color: var(--charcoal); margin-bottom: 16px;
+}
+.funnel-stage p {
+  font-size: 14px; color: var(--text-light); line-height: 1.7; margin-bottom: 24px; font-weight: 300;
+}
+.funnel-items { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.funnel-items li {
+  font-size: 13px; color: var(--text); padding-left: 20px;
+  position: relative; line-height: 1.6;
+}
+.funnel-items li::before {
+  content: ''; position: absolute; left: 0; top: 8px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+}
+.funnel-arrow {
+  position: absolute; top: 50%; right: -12px; transform: translateY(-50%);
+  z-index: 2; width: 24px; height: 24px; background: var(--gold); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; color: white; font-size: 12px;
+}
+
+/* ===== META ADS DETAILED ===== */
+.meta-section { background: var(--charcoal); color: var(--white); }
+.meta-section .section-title { color: var(--white); }
+.meta-section .section-desc { color: rgba(255,255,255,0.5); }
+
+.meta-overview {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+  margin-top: 48px; margin-bottom: 64px;
+}
+.meta-stat {
+  text-align: center; padding: 24px 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(196,162,101,0.12); border-radius: 10px;
+}
+.meta-stat-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 600; color: var(--gold);
+}
+.meta-stat-lbl {
+  font-size: 10px; color: rgba(255,255,255,0.4);
+  text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;
+}
+
+.meta-campaigns {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-bottom: 48px;
+}
+.meta-campaign-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(196,162,101,0.15);
+  border-radius: 14px; padding: 36px; position: relative; overflow: hidden;
+}
+.meta-campaign-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+}
+.meta-campaign-card.camp-topo::before { background: var(--blue); }
+.meta-campaign-card.camp-meio::before { background: var(--gold); }
+.meta-campaign-card.camp-fundo::before { background: var(--red); }
+
+.meta-camp-tag {
+  display: inline-block; padding: 4px 12px; border-radius: 100px;
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 700; margin-bottom: 16px;
+}
+.meta-campaign-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 500; color: var(--white); margin-bottom: 12px;
+}
+.meta-campaign-card > p {
+  font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7;
+  font-weight: 300; margin-bottom: 20px;
+}
+
+.meta-camp-details { display: flex; flex-direction: column; gap: 12px; }
+.meta-camp-detail {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.meta-camp-detail:last-child { border-bottom: none; }
+.meta-camp-detail-label {
+  font-size: 12px; color: rgba(255,255,255,0.4); font-weight: 400;
+}
+.meta-camp-detail-value {
+  font-size: 13px; color: var(--white); font-weight: 500;
+}
+
+.meta-structure {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(196,162,101,0.12);
+  border-radius: 16px; padding: 48px;
+}
+.meta-structure-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; color: var(--white); margin-bottom: 32px; font-weight: 500;
+}
+
+.meta-struct-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.meta-struct-item {
+  padding: 28px; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06); border-radius: 10px;
+}
+.meta-struct-item h4 {
+  font-size: 14px; font-weight: 600; color: var(--gold); margin-bottom: 12px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.meta-struct-item p {
+  font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; font-weight: 300;
+}
+
+/* ===== HOOKS ===== */
+.hooks-section { background: var(--bg-section); }
+
+.hooks-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 64px;
+}
+.hook-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 36px; transition: all 0.4s;
+}
+.hook-card:hover { border-color: var(--gold); box-shadow: 0 12px 40px rgba(0,0,0,0.04); }
+.hook-type {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px; font-weight: 600;
+}
+.hook-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px; font-weight: 400; color: var(--charcoal);
+  line-height: 1.4; margin-bottom: 16px;
+}
+.hook-context {
+  font-size: 13px; color: var(--text-light); line-height: 1.6; font-weight: 300;
+}
+.hook-funnel-tag {
+  display: inline-block; margin-top: 16px; padding: 4px 12px;
+  border-radius: 100px; font-size: 10px; letter-spacing: 1px;
+  text-transform: uppercase; border: 1px solid var(--border); color: var(--gold);
+}
+
+/* ===== VIDEO MODELS ===== */
+.videos-section { background: var(--white); }
+.video-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 64px;
+}
+.video-card {
+  background: var(--cream); border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border); transition: all 0.3s;
+}
+.video-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.06); }
+.video-thumb {
+  height: 180px;
+  background: linear-gradient(135deg, var(--charcoal), var(--charcoal-light));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative;
+}
+.video-thumb-icon {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(196,162,101,0.2); border: 2px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; margin-bottom: 10px;
+}
+.video-thumb-label {
+  font-size: 10px; color: rgba(255,255,255,0.5);
+  text-transform: uppercase; letter-spacing: 2px;
+}
+.video-funnel-badge {
+  position: absolute; top: 12px; right: 12px;
+  padding: 4px 10px; border-radius: 4px;
+  font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+}
+.badge-topo { background: var(--blue); color: white; }
+.badge-meio { background: var(--yellow-tag); color: white; }
+.badge-fundo { background: var(--red); color: white; }
+.video-body { padding: 24px; }
+.video-body h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px; font-weight: 500; margin-bottom: 8px; color: var(--charcoal);
+}
+.video-body p {
+  font-size: 13px; color: var(--text-light); line-height: 1.6; font-weight: 300; margin-bottom: 16px;
+}
+.video-format {
+  font-size: 11px; color: var(--gold); font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* ===== SCRIPT ===== */
+.script-section { background: var(--bg-section); }
+.script-tabs {
+  display: flex; gap: 8px; margin-top: 48px; margin-bottom: 32px; flex-wrap: wrap;
+}
+.script-tab {
+  padding: 12px 24px; background: var(--white); border: 1px solid var(--border);
+  border-radius: 100px; font-size: 13px; font-weight: 500;
+  color: var(--text-light); cursor: pointer; transition: all 0.3s;
+}
+.script-tab.active, .script-tab:hover {
+  background: var(--charcoal); color: var(--white); border-color: var(--charcoal);
+}
+.script-panel {
+  display: none; background: var(--white);
+  border-radius: 16px; padding: 48px; border: 1px solid var(--border);
+}
+.script-panel.active { display: block; }
+.chat-flow { max-width: 560px; margin: 0 auto; }
+.chat-bubble { margin-bottom: 16px; }
+.chat-bubble-label {
+  font-size: 10px; letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 6px; font-weight: 600;
+}
+.chat-bubble-label.clinic { color: var(--gold); }
+.chat-bubble-label.patient { color: var(--text-light); }
+.chat-bubble-content {
+  padding: 16px 20px; border-radius: 12px;
+  font-size: 14px; line-height: 1.6; font-weight: 300;
+}
+.chat-bubble-content.clinic-msg {
+  background: var(--charcoal); color: rgba(255,255,255,0.9);
+  border-bottom-left-radius: 4px; margin-right: 60px;
+}
+.chat-bubble-content.patient-msg {
+  background: var(--cream); color: var(--text);
+  border: 1px solid var(--border); border-bottom-right-radius: 4px; margin-left: 60px;
+}
+.script-note {
+  margin-top: 24px; padding: 16px 20px;
+  background: rgba(196,162,101,0.08); border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0; font-size: 13px; color: var(--text-light); line-height: 1.6;
+}
+
+/* ===== QUALIFICATION ===== */
+.qual-section { background: var(--white); }
+.qual-flow {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px;
+}
+.qual-step {
+  text-align: center; padding: 36px 24px; background: var(--cream);
+  border-radius: 12px; border: 1px solid var(--border); position: relative;
+}
+.qual-step-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--gold); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; margin: 0 auto 16px;
+}
+.qual-step h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 500; color: var(--charcoal); margin-bottom: 8px;
+}
+.qual-step p {
+  font-size: 13px; color: var(--text-light); line-height: 1.6; font-weight: 300;
+}
+
+/* ===== DISTRIBUTION ===== */
+.dist-section { background: var(--bg-section); }
+.dist-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 64px;
+}
+.dist-platform {
+  background: var(--white); border-radius: 16px; padding: 40px; border: 1px solid var(--border);
+}
+.dist-platform-header {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 28px;
+}
+.dist-platform-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 700;
+}
+.icon-meta { background: linear-gradient(135deg, #1877F2, #0D47A1); color: white; }
+.icon-google { background: linear-gradient(135deg, #EA4335, #FBBC05); color: white; }
+.dist-platform-header h3 {
+  font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500;
+}
+.dist-platform-budget { font-size: 13px; color: var(--gold); font-weight: 600; }
+.dist-campaign { padding: 20px 0; border-bottom: 1px solid var(--border); }
+.dist-campaign:last-child { border-bottom: none; }
+.dist-campaign h4 { font-size: 15px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px; }
+.dist-campaign p { font-size: 13px; color: var(--text-light); line-height: 1.6; font-weight: 300; }
+.dist-campaign-tag {
+  display: inline-block; margin-top: 8px; padding: 3px 10px;
+  border-radius: 4px; font-size: 10px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* ===== ROI ===== */
+.roi-section {
+  background: var(--charcoal); color: var(--white);
+  position: relative; overflow: hidden;
+}
+.roi-section::before {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(196,162,101,0.06), transparent 70%);
+}
+.roi-section .section-title { color: var(--white); }
+.roi-section .section-desc { color: rgba(255,255,255,0.5); }
+
+.roi-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 24px; margin-top: 64px; position: relative; z-index: 2;
+}
+.roi-card {
+  text-align: center; padding: 40px 24px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(196,162,101,0.15); border-radius: 12px;
+}
+.roi-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px; font-weight: 600; color: var(--gold); line-height: 1;
+}
+.roi-label {
+  font-size: 12px; color: rgba(255,255,255,0.5);
+  text-transform: uppercase; letter-spacing: 1.5px; margin-top: 12px; line-height: 1.5;
+}
+
+.roi-chart {
+  margin-top: 64px; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(196,162,101,0.15); border-radius: 16px;
+  padding: 48px; position: relative; z-index: 2;
+}
+.roi-chart-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; color: var(--white); margin-bottom: 8px;
+}
+.roi-chart-sub {
+  font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 40px; font-weight: 300;
+}
+.roi-bar-group { display: flex; flex-direction: column; gap: 24px; }
+.roi-bar-item {
+  display: grid; grid-template-columns: 140px 1fr 100px;
+  align-items: center; gap: 20px;
+}
+.roi-bar-label { font-size: 13px; color: rgba(255,255,255,0.6); text-align: right; }
+.roi-bar-track {
+  height: 36px; background: rgba(255,255,255,0.05);
+  border-radius: 6px; overflow: hidden;
+}
+.roi-bar-fill { height: 100%; border-radius: 6px; transition: width 1.5s cubic-bezier(0.4,0,0.2,1); }
+.roi-bar-fill.invest { background: linear-gradient(90deg, #C5221F, #E57373); width: 0; }
+.roi-bar-fill.revenue { background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); width: 0; }
+.roi-bar-fill.roi { background: linear-gradient(90deg, #2E7D32, #66BB6A); width: 0; }
+.roi-bar-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600; color: var(--gold);
+}
+
+/* ===== GMB ===== */
+.gmb-section { background: var(--white); }
+.gmb-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 64px; align-items: start;
+}
+.gmb-card {
+  background: var(--cream); border-radius: 12px; padding: 40px; border: 1px solid var(--border);
+}
+.gmb-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 500; color: var(--charcoal); margin-bottom: 16px;
+}
+.gmb-card p {
+  font-size: 14px; color: var(--text-light); line-height: 1.7; font-weight: 300; margin-bottom: 20px;
+}
+.gmb-checklist { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.gmb-checklist li {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 14px; color: var(--text); line-height: 1.5;
+}
+.gmb-check {
+  width: 22px; height: 22px; border-radius: 6px;
+  background: rgba(196,162,101,0.12); display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0;
+  color: var(--gold); font-size: 12px; font-weight: 700;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--charcoal); border-top: 1px solid rgba(255,255,255,0.05);
+  padding: 60px 40px; text-align: center;
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; color: var(--gold); letter-spacing: 4px;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.footer p {
+  font-size: 12px; color: rgba(255,255,255,0.25); letter-spacing: 1px;
+}
+
+/* ===== ANIMATIONS ===== */
+.fade-in {
+  opacity: 0; transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4,0,0.2,1);
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+  .funnel-stages { grid-template-columns: 1fr; }
+  .funnel-arrow { display: none; }
+  .hooks-grid { grid-template-columns: 1fr; }
+  .video-grid { grid-template-columns: 1fr 1fr; }
+  .roi-grid { grid-template-columns: repeat(2, 1fr); }
+  .dist-grid { grid-template-columns: 1fr; }
+  .qual-flow { grid-template-columns: repeat(2, 1fr); }
+  .gmb-grid { grid-template-columns: 1fr; }
+  .pillars-grid { grid-template-columns: 1fr; }
+  .meta-overview { grid-template-columns: repeat(3, 1fr); }
+  .meta-campaigns { grid-template-columns: 1fr; }
+  .meta-struct-grid { grid-template-columns: 1fr; }
+  .audience-grid { grid-template-columns: 1fr; }
+  .geo-zones { grid-template-columns: 1fr; }
+  .insta-header { grid-template-columns: 1fr; }
+  .insta-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 80px 20px; }
+  .nav-links { display: none; }
+  .nav-inner { padding: 16px 20px; }
+  .hero-inner { padding: 120px 20px 80px; }
+  .hero-metrics { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .video-grid { grid-template-columns: 1fr; }
+  .roi-grid { grid-template-columns: 1fr; }
+  .qual-flow { grid-template-columns: 1fr; }
+  .roi-bar-item { grid-template-columns: 1fr; gap: 8px; }
+  .roi-bar-label { text-align: left; }
+  .script-tabs { gap: 6px; }
+  .script-tab { padding: 10px 16px; font-size: 12px; }
+  .script-panel { padding: 28px 20px; }
+  .chat-bubble-content.clinic-msg { margin-right: 20px; }
+  .chat-bubble-content.patient-msg { margin-left: 20px; }
+  .insta-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-scope { flex-direction: column; gap: 12px; align-items: center; }
+  .meta-overview { grid-template-columns: repeat(2, 1fr); }
+}
 </style>
 </head>
 <body>
 
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">ANMA</div>
+    <ul class="nav-links">
+      <li><a href="#instagram">Instagram</a></li>
+      <li><a href="#funil">Funil</a></li>
+      <li><a href="#meta">Meta Ads</a></li>
+      <li><a href="#criativos">Criativos</a></li>
+      <li><a href="#atendimento">Atendimento</a></li>
+      <li><a href="#roi">Projeção</a></li>
+      <li><a href="#google">Google</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
 <section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="hero-line"></div>
-  <div class="wrap">
-    <div class="hero-eyebrow">Planejamento Estratégico · Abril 2026</div>
-    <h1><span class="thin">Operação de</span><br>Tráfego Pago<br><span class="gold">ANMA Odontologia</span></h1>
-    <p class="hero-p">Estratégia completa de captação de pacientes de alto valor para a clínica referência do Sul da Ilha de Florianópolis.</p>
-    <div class="hero-stats">
-      <div class="hero-stat"><div class="num">1.500<span class="unit"> R$/mês</span></div><div class="lbl">Investimento</div></div>
-      <div class="hero-stat"><div class="num">3.900<span class="unit">%</span></div><div class="lbl">ROI Projetado</div></div>
-      <div class="hero-stat"><div class="num">60K<span class="unit"> R$</span></div><div class="lbl">Fat. Potencial</div></div>
-    </div>
-  </div>
-  <div class="hero-scroll"><span>Scroll</span><div class="scroll-line"></div></div>
-</section>
+  <div class="hero-inner">
+    <div class="hero-top-label">Documento Exclusivo · Abril 2026</div>
+    <div class="hero-logo-text">ANMA Odontologia</div>
+    <h1>Planejamento Estratégico<br>para <strong>Escala com Tráfego Pago</strong></h1>
+    <p class="hero-sub">
+      Operação completa de aquisição digital para captação de pacientes de alto valor com previsibilidade. Funil, criativos, script de atendimento e projeção financeira em um único plano.
+    </p>
 
-<section class="s">
-  <div class="wrap">
-    <div class="rv"><div class="s-num">01</div><div class="s-label">Diagnóstico</div>
-    <h2 class="s-title">Por que a ANMA já tem tudo<br>para escalar — e o que falta</h2>
-    <p class="s-desc">Estrutura, equipe e localização privilegiada. Falta um sistema previsível de captação que traga os pacientes certos todos os meses.</p></div>
-    <div class="card rv rv-d1" style="margin-bottom:20px"><div class="card-glow"></div><div class="card-tag t-gold">Ativo oculto</div><h3>O diferencial que ninguém vê — ainda</h3><p>Estacionamento próprio, raio-x digital no local, sedação consciente com óxido nitroso, atendimento para toda a família e <strong style="color:var(--gold)">a única clínica de ponta a ponta no Carianos</strong>. Esses diferenciais eliminam 90% dos concorrentes — mas o paciente da região ainda não sabe disso. Nosso trabalho é fazer ele saber.</p></div>
-    <div class="card rv rv-d2" style="margin-bottom:20px"><div class="card-glow"></div><div class="card-tag t-navy">Cenário atual</div><h3>Faturamento sólido, marca em expansão</h3><p>Acima de R$ 70 mil/mês comprova que a operação clínica é excelente. Posicionamento em nota 3/5 — uma lacuna enorme entre qualidade real e percepção pública. Isso não é problema, é oportunidade. Com a estratégia certa, esse gap vira crescimento acelerado.</p></div>
-    <div class="card rv rv-d3"><div class="card-glow"></div><div class="card-tag t-green">Público premium</div><h3>Menos volume. Mais valor por paciente.</h3><p>Famílias, idosos e pessoas que valorizam conforto. Esse perfil não compara preço — compara confiança. Não precisamos de 200 leads baratos. Precisamos de 20 a 40 leads extremamente qualificados que fechem tratamentos de R$ 3.000 a R$ 8.000.</p></div>
-  </div>
-</section>
-
-<div class="dvd"></div>
-
-<section class="s s-dark">
-  <div class="wrap">
-    <div class="rv"><div class="s-num">02</div><div class="s-label">Pilares da Operação</div>
-    <h2 class="s-title">Tudo gira em torno<br>de 3 eixos estratégicos</h2>
-    <p class="s-desc">Cada pilar ataca uma fatia diferente do mercado. Juntos, formam uma operação que se retroalimenta.</p></div>
-    <div class="pillars rv">
-      <div class="pillar"><div class="pillar-icon">🦷</div><h4>Implantes</h4><p>O carro-chefe financeiro. Ticket alto, demanda reprimida no Sul da Ilha. Pacientes já decididos — precisam confiar na clínica.</p><div class="pillar-accent"></div></div>
-      <div class="pillar"><div class="pillar-icon">✨</div><h4>Estética</h4><p>Atrai o público premium por desejo. Facetas, lentes e harmonização geram antes e depois impactantes — combustível para redes sociais.</p><div class="pillar-accent"></div></div>
-      <div class="pillar"><div class="pillar-icon">😴</div><h4>Sedação</h4><p>O diferencial emocional. "Durma e acorde com o sorriso novo" — uma promessa que nenhum concorrente da região pode fazer.</p><div class="pillar-accent"></div></div>
-    </div>
-  </div>
-</section>
-
-<div class="dvd"></div>
-
-<section class="s">
-  <div class="wrap">
-    <div class="rv"><div class="s-num">03</div><div class="s-label">Funil de Aquisição</div>
-    <h2 class="s-title">De desconhecido a paciente<br>fidelizado em 3 etapas</h2>
-    <p class="s-desc">Cada camada tem um papel específico. Pular uma etapa é desperdiçar investimento.</p></div>
-    <div class="funnel rv">
-      <div class="funnel-step"><div class="funnel-dot">01</div><div class="funnel-body"><h4>Captação — Atenção e Desejo</h4><div class="ftags"><span class="card-tag t-navy" style="margin:0">Meta Ads · Reconhecimento</span></div><p>Vídeos e Reels patrocinados para o Sul da Ilha mostrando estrutura, equipe e transformação real. O objetivo não é vender — é fazer a pessoa pensar: <em style="color:var(--gold)">"essa clínica é diferente de tudo que eu já vi".</em></p><div class="hook-box"><h5>Ganchos principais</h5><ul><li>Medo de dentista? Com sedação consciente, você dorme e acorda com o sorriso novo</li><li>A única clínica do Carianos com raio-x, implante e todas as especialidades no mesmo lugar</li><li>Todas as especialidades para toda a família — do seu filho ao seu avô</li><li>Seu tratamento completo sem rodar Florianópolis inteira</li></ul></div></div></div>
-      <div class="funnel-step"><div class="funnel-dot">02</div><div class="funnel-body"><h4>Qualificação — Interesse vira Intenção</h4><div class="ftags"><span class="card-tag t-gold" style="margin:0">Meta Ads · Engajamento</span></div><p>Conteúdo que educa e gera confiança: como funciona a sedação, depoimentos reais, bastidores. O paciente começa a pensar: <em style="color:var(--gold)">"acho que isso é pra mim".</em></p><div class="hook-box"><h5>Formatos que convertem</h5><ul><li>Vídeo explicativo: "Como funciona o implante com sedação?"</li><li>Antes e depois de estética dental (com autorização)</li><li>Tour pela clínica mostrando estrutura e conforto</li><li>Depoimento real de paciente que superou o medo</li></ul></div></div></div>
-      <div class="funnel-step"><div class="funnel-dot">03</div><div class="funnel-body"><h4>Conversão — Direto para o WhatsApp</h4><div class="ftags"><span class="card-tag t-navy" style="margin:0">Meta Ads · Conversão</span><span class="card-tag t-gold" style="margin:0">Google Ads · Pesquisa</span></div><p>Campanha direta para quem já demonstrou interesse + captura de quem pesquisa ativamente no Google. O lead chega no WhatsApp já aquecido e qualificado.</p><div class="hook-box"><h5>Google Ads — Alta Intenção</h5><ul><li>Implante dentário + Florianópolis / Sul da Ilha</li><li>Lente de contato dental + Florianópolis</li><li>Dentista Carianos / Campeche / Tapera</li><li>Clínica odontológica com sedação</li></ul></div></div></div>
-    </div>
-  </div>
-</section>
-
-<div class="dvd"></div>
-
-<section class="s s-dark">
-  <div class="wrap">
-    <div class="rv"><div class="s-num">04</div><div class="s-label">Conteúdo & Cronograma</div>
-    <h2 class="s-title">O que será produzido<br>e veiculado mês a mês</h2>
-    <p class="s-desc">Cada peça tem uma função no funil. Nada é aleatório.</p></div>
-    <div class="cgrid rv">
-      <div class="ctype"><div class="ctype-icon">🎬</div><div><h5>Reels de Autoridade</h5><p>Tour pela clínica, tecnologia, estrutura. Mostra o que o concorrente não tem.</p></div></div>
-      <div class="ctype"><div class="ctype-icon">💬</div><div><h5>Depoimentos Reais</h5><p>Pacientes contando a experiência — quem tinha medo e superou.</p></div></div>
-      <div class="ctype"><div class="ctype-icon">📖</div><div><h5>Quebra de Medo</h5><p>"Implante dói?", "Como funciona a sedação?". Remove objeções.</p></div></div>
-      <div class="ctype"><div class="ctype-icon">🤳</div><div><h5>Bastidores</h5><p>Dia a dia da equipe, preparo da sala, momentos com pacientes.</p></div></div>
-      <div class="ctype"><div class="ctype-icon">✨</div><div><h5>Antes e Depois</h5><p>Transformações reais. O conteúdo mais compartilhável do segmento.</p></div></div>
-      <div class="ctype"><div class="ctype-icon">📍</div><div><h5>Conteúdo Local</h5><p>"A clínica mais completa do Carianos". Domínio geográfico.</p></div></div>
-    </div>
-    <div class="sep"><div class="sep-icon">📅</div></div>
-    <h3 class="rv" style="font-size:20px;font-weight:600;color:var(--white);margin-bottom:28px;letter-spacing:-.3px">Cronograma — Primeiro Mês</h3>
-    <div class="tl rv">
-      <div class="tl-item"><div class="tl-week"><span class="n">01</span><span class="l">Sem</span></div><div class="tl-body"><h4>Estruturação e Ativação</h4><p>Configuração das contas, criação dos públicos, instalação de rastreamentos, revisão do Instagram e Google Meu Negócio. Primeiros criativos em produção.</p></div></div>
-      <div class="tl-item"><div class="tl-week"><span class="n">02</span><span class="l">Sem</span></div><div class="tl-body"><h4>Lançamento das Campanhas</h4><p>Topo e meio de funil ativos no Meta. Pesquisa no Google. Primeiros dados chegando para calibrar públicos e criativos.</p></div></div>
-      <div class="tl-item"><div class="tl-week"><span class="n">03</span><span class="l">Sem</span></div><div class="tl-body"><h4>Otimização e Fundo de Funil</h4><p>Análise dos primeiros resultados. Ativação da conversão para WhatsApp com públicos que já interagiram. Script de atendimento em ação.</p></div></div>
-      <div class="tl-item"><div class="tl-week"><span class="n">04</span><span class="l">Sem</span></div><div class="tl-body"><h4>Relatório e Escala</h4><p>Relatório completo com métricas, leads, custo por lead e conversões. Definição dos criativos vencedores para escalar no mês seguinte.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<div class="dvd"></div>
-
-<section class="s">
-  <div class="wrap">
-    <div class="rv"><div class="s-num">05</div><div class="s-label">Investimento</div>
-    <h2 class="s-title">Onde cada real<br>será aplicado</h2></div>
-    <div class="invest-split rv">
-      <div class="invest-card"><div class="pct">73%</div><div class="val">R$ 1.100</div><div class="lbl">Meta Ads</div></div>
-      <div class="invest-card"><div class="pct">27%</div><div class="val">R$ 400</div><div class="lbl">Google Ads</div></div>
-    </div>
-    <div class="card rv"><h3>A lógica por trás da divisão</h3><p><strong style="color:var(--white)">Meta Ads</strong> <span style="color:var(--text3)">—</span> o motor de geração de demanda. Cria desejo onde antes não existia. Alcança pessoas que não estão procurando dentista, mas ao ver o conteúdo certo pensam: <em style="color:var(--gold)">"preciso resolver isso".</em></p><br><p><strong style="color:var(--white)">Google Ads</strong> <span style="color:var(--text3)">—</span> a rede de captura. Pega quem já decidiu procurar e está pesquisando agora. Lead com intenção de compra — o mais quente que existe.</p><br><p style="color:var(--gold);font-weight:500;font-size:14px">Juntos: o Meta gera a demanda, o Google captura quem está pronto para agendar.</p></div>
-  </div>
-</section>
-
-<div class="dvd"></div>
-
-<section class="s s-dark">
-  <div class="wrap">
-    <div class="rv"><div class="s-num">06</div><div class="s-label">Método de Captação</div>
-    <h2 class="s-title">Do clique ao agendamento</h2>
-    <p class="s-desc">O lead cai no WhatsApp. O atendimento consultivo faz a diferença entre um curioso e um paciente de R$ 4.000.</p></div>
-    <div class="tabs-wrap rv">
-      <div class="tabs-nav" id="tn">
-        <button class="tbtn on" data-t="t1">Primeiro Contato</button>
-        <button class="tbtn" data-t="t2">Qualificação</button>
-        <button class="tbtn" data-t="t3">Quebra de Objeção</button>
-        <button class="tbtn" data-t="t4">Follow-up</button>
-        <button class="tbtn" data-t="t5">Recuperação</button>
+    <div class="hero-metrics">
+      <div class="hero-metric">
+        <div class="hero-metric-value">R$1.5K</div>
+        <div class="hero-metric-label">Investimento Mensal</div>
       </div>
-      <div class="tab-p on" id="t1">
-        <div class="phone-wrap"><div class="phone"><div class="phone-top"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="phone-hdr"><div class="phone-av">AN</div><div><div class="phone-nm">ANMA Odontologia</div><div class="phone-st">online</div></div></div><div class="phone-chat"><div class="msg in">Oi, vim pelo anúncio! Quero saber sobre implante.<div class="t">09:41</div></div><div class="msg out">Olá! 😊 Que bom que nos encontrou! Aqui é a equipe da ANMA Odontologia.<div class="t">09:42</div></div><div class="msg out">Vou te ajudar a entender tudo sobre o seu caso. Posso fazer umas perguntinhas rápidas?<div class="t">09:42</div></div><div class="msg in">Claro, pode sim!<div class="t">09:43</div></div><div class="msg out">Perfeito! Me conta: o implante seria para você ou para alguém da família?<div class="t">09:43</div></div></div></div></div>
-        <div class="conserv" style="border-left-color:var(--gold)"><h4 style="color:var(--gold)">Por que funciona</h4><p>Tom acolhedor e pessoal. A primeira pergunta já qualifica sem parecer interrogatório. O paciente se sente ouvido desde o primeiro segundo.</p></div>
+      <div class="hero-metric">
+        <div class="hero-metric-value">150</div>
+        <div class="hero-metric-label">Leads Qualificados/Mês</div>
       </div>
-      <div class="tab-p" id="t2">
-        <div class="phone-wrap"><div class="phone"><div class="phone-top"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="phone-hdr"><div class="phone-av">AN</div><div><div class="phone-nm">ANMA Odontologia</div><div class="phone-st">online</div></div></div><div class="phone-chat"><div class="msg out">Você já fez alguma avaliação antes ou seria a primeira vez buscando esse procedimento?<div class="t">09:45</div></div><div class="msg in">Já fui em outro lugar mas não fui pra frente.<div class="t">09:46</div></div><div class="msg out">Entendo. Posso perguntar o que te travou? Confiança, valor ou desconforto com o procedimento?<div class="t">09:46</div></div><div class="msg in">Tenho muito medo de dentista...<div class="t">09:47</div></div><div class="msg out">Você veio pro lugar certo 💛 Aqui na ANMA oferecemos atendimento com sedação consciente — você fica relaxado e não sente nada. Muitos pacientes tinham o mesmo receio e hoje dizem que se arrependem de não ter vindo antes.<div class="t">09:47</div></div></div></div></div>
-        <div class="conserv" style="border-left-color:var(--gold)"><h4 style="color:var(--gold)">Filtro natural</h4><p>"O que te travou?" revela a objeção real e direciona pro diferencial da clínica. Ao mesmo tempo identifica perfil financeiro sem perguntas constrangedoras.</p></div>
+      <div class="hero-metric">
+        <div class="hero-metric-value">R$60K</div>
+        <div class="hero-metric-label">Receita Projetada/Mês</div>
       </div>
-      <div class="tab-p" id="t3">
-        <div class="phone-wrap"><div class="phone"><div class="phone-top"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="phone-hdr"><div class="phone-av">AN</div><div><div class="phone-nm">ANMA Odontologia</div><div class="phone-st">online</div></div></div><div class="phone-chat"><div class="msg in">Quanto mais ou menos custa o implante?<div class="t">10:12</div></div><div class="msg out">Cada caso é único e o valor depende da avaliação — personalizada e sem compromisso. O investimento cobre tudo: exames, raio-x digital na hora, procedimento completo e acompanhamento.<div class="t">10:13</div></div><div class="msg out">Muitos pacientes ficam surpresos que aqui resolve tudo no mesmo lugar, sem ir em 3 ou 4 clínicas diferentes. Isso por si só já economiza tempo e dinheiro 😊<div class="t">10:13</div></div><div class="msg out">Quer que eu veja os melhores horários essa semana pra sua avaliação?<div class="t">10:14</div></div></div></div></div>
-        <div class="conserv" style="border-left-color:var(--gold)"><h4 style="color:var(--gold)">Estratégia</h4><p>Nunca o preço por mensagem. Mostrar valor agregado, reforçar economia de tempo e levar para avaliação presencial — onde a taxa de fechamento é incomparavelmente maior.</p></div>
+      <div class="hero-metric">
+        <div class="hero-metric-value">3.900%</div>
+        <div class="hero-metric-label">ROI Projetado</div>
       </div>
-      <div class="tab-p" id="t4">
-        <div class="phone-wrap"><div class="phone"><div class="phone-top"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="phone-hdr"><div class="phone-av">AN</div><div><div class="phone-nm">ANMA Odontologia</div><div class="phone-st">online</div></div></div><div class="phone-chat"><div class="msg out">Oi, [nome]! Tudo bem? 😊 Passando aqui pra saber se conseguiu pensar sobre a avaliação. Temos horários ótimos essa semana!<div class="t">14:30</div></div><div class="msg out">A Dra. Mayara está com agenda abrindo pra próxima semana também, caso prefira um horário com mais calma. Fica à vontade! 💛<div class="t">14:31</div></div></div></div></div>
-        <div class="conserv" style="border-left-color:var(--gold)"><h4 style="color:var(--gold)">Timing</h4><p>24 a 48h depois do primeiro contato. Sem pressão — mas com leve senso de oportunidade. Personalizar com nome da doutora cria proximidade.</p></div>
+    </div>
+
+    <div class="hero-scope">
+      <div class="hero-scope-item"><span class="hero-scope-dot"></span>Funil de 3 camadas</div>
+      <div class="hero-scope-item"><span class="hero-scope-dot"></span>Meta Ads + Google Ads</div>
+      <div class="hero-scope-item"><span class="hero-scope-dot"></span>Script consultivo WhatsApp</div>
+      <div class="hero-scope-item"><span class="hero-scope-dot"></span>Google Meu Negócio</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== INSTAGRAM ANALYSIS ==================== -->
+<section class="section insta-section" id="instagram">
+  <div class="section-inner fade-in">
+    <div class="section-label">Análise de Presença Digital</div>
+    <div class="section-title">O Instagram da ANMA já tem uma base sólida</div>
+
+    <div class="insta-header">
+      <div class="insta-profile-card">
+        <div class="insta-profile-top">
+          <div class="insta-avatar">A</div>
+          <div>
+            <div class="insta-handle">@anmaodontologia</div>
+            <div class="insta-cat">Dentista e Consultório Odontológico · Florianópolis</div>
+          </div>
+        </div>
+        <div class="insta-stats">
+          <div class="insta-stat">
+            <div class="insta-stat-val">668</div>
+            <div class="insta-stat-lbl">Posts</div>
+          </div>
+          <div class="insta-stat">
+            <div class="insta-stat-val">2.816</div>
+            <div class="insta-stat-lbl">Seguidores</div>
+          </div>
+          <div class="insta-stat">
+            <div class="insta-stat-val">2.700</div>
+            <div class="insta-stat-lbl">Seguindo</div>
+          </div>
+        </div>
+        <div class="insta-highlights">
+          <div class="insta-highlight"><span class="insta-highlight-icon">✓</span>Bio clara com proposta de valor e Linktree</div>
+          <div class="insta-highlight"><span class="insta-highlight-icon">✓</span>Destaques organizados: Pacientes, Feedbacks, Sobre Nós</div>
+          <div class="insta-highlight"><span class="insta-highlight-icon">✓</span>Identidade visual consistente em tons dourados e nude</div>
+          <div class="insta-highlight"><span class="insta-highlight-icon">✓</span>Volume alto de Reels com formato variado</div>
+          <div class="insta-highlight"><span class="insta-highlight-icon">✓</span>Profissionais com rosto aparecendo nos criativos</div>
+        </div>
       </div>
-      <div class="tab-p" id="t5">
-        <div class="phone-wrap"><div class="phone"><div class="phone-top"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div><div class="phone-hdr"><div class="phone-av">AN</div><div><div class="phone-nm">ANMA Odontologia</div><div class="phone-st">online</div></div></div><div class="phone-chat"><div class="msg out">Oi, [nome]! Aqui é a equipe da ANMA 😊 A gente conversou há um tempinho sobre [implante/estética] e queria saber como você está.<div class="t">10:00</div></div><div class="msg out">Sei que a correria não deixa resolver tudo, mas queria lembrar que aquele cuidado com seu sorriso continua aqui te esperando. Se quiser retomar, é só avisar que encaixo no melhor horário 💛<div class="t">10:01</div></div></div></div></div>
-        <div class="conserv" style="border-left-color:var(--gold)"><h4 style="color:var(--gold)">Quando usar</h4><p>Pacientes que sumiram (7 a 15 dias). Tom leve, sem cobrança. Funciona especialmente com público idoso que valoriza atenção genuína.</p></div>
+
+      <div class="insta-analysis-text">
+        <h3>Pontos fortes que vamos escalar</h3>
+        <p>A ANMA já tem um ativo valioso: <strong>668 publicações e uma identidade visual bem definida</strong>. A paleta dourada, a presença das Dras. Mayara e Ana Clara nos conteúdos e a variedade de formatos (Reels educativos, bastidores, provas sociais) mostram maturidade na produção de conteúdo.</p>
+        <p>A clínica aparece com <strong>humanização real</strong>: crianças sendo atendidas, bastidores de procedimentos, momentos genuínos da equipe. Isso é exatamente o tipo de conteúdo que converte quando colocado em frente ao público certo com tráfego pago.</p>
+        <p>Os conteúdos sobre <strong>sedação consciente, Raio X na hora, implante sem medo e estrutura completa</strong> já existem no perfil. Vamos amplificar esses criativos para audiências qualificadas e transformar visualizações orgânicas em leads reais.</p>
+        <p>O perfil tem <strong>base de remarketing pronta</strong>: quem já segue, quem já assistiu vídeos e quem interagiu. Esse público será o primeiro a receber campanhas de conversão com custo mais baixo.</p>
+      </div>
+    </div>
+
+    <div class="insta-grid-section">
+      <div class="insta-grid-title">Conteúdos que já funcionam no perfil da ANMA</div>
+      <div class="insta-grid" id="instaGridContainer">
+        <!-- Populated by JS with real screenshots -->
       </div>
     </div>
   </div>
 </section>
 
-<div class="dvd"></div>
+<!-- ==================== PÚBLICOS ==================== -->
+<section class="section audience-section" id="publicos">
+  <div class="section-inner fade-in">
+    <div class="section-label">Segmentação de Públicos</div>
+    <div class="section-title">Quem vamos alcançar na região</div>
+    <p class="section-desc">Cada campanha atinge um público diferente. Não gastamos com quem não é paciente. Segmentamos por comportamento, interesse e localização para colocar a ANMA na frente de quem realmente converte.</p>
 
-<section class="s">
-  <div class="wrap">
-    <div class="rv"><div class="s-num">07</div><div class="s-label">Projeção de Resultados</div>
-    <h2 class="s-title">Os números que sustentam<br>essa operação</h2>
-    <p class="s-desc">Projeção real baseada nos parâmetros do investimento proposto.</p></div>
-    <div class="math rv"><h3>Matemática da Operação</h3>
-      <div class="math-row"><span class="ml">Investimento total em mídia</span><span class="mv">R$ 1.500 / mês</span></div>
-      <div class="math-row"><span class="ml">Custo por lead estimado</span><span class="mv">R$ 10,00</span></div>
-      <div class="math-row"><span class="ml">Leads gerados por mês</span><span class="mv">~150 leads</span></div>
-      <div class="math-row"><span class="ml">Taxa de conversão</span><span class="mv">10%</span></div>
-      <div class="math-row"><span class="ml">Pacientes fechados / mês</span><span class="mv green">15 pacientes</span></div>
-      <div class="math-row"><span class="ml">Ticket médio estimado</span><span class="mv">R$ 4.000</span></div>
-      <div class="math-row"><span class="ml">Faturamento potencial</span><span class="mv gold">R$ 60.000</span></div>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="audience-card-header">
+          <div class="audience-card-icon aud-icon-1">🎯</div>
+          <h3>Público Frio (Prospecção)</h3>
+        </div>
+        <p>Pessoas na região que ainda não conhecem a ANMA. Alcançados por campanhas de reconhecimento com vídeos e Reels. Objetivo: gerar a primeira impressão de autoridade e confiança.</p>
+        <div class="audience-tags">
+          <span class="audience-tag">25 a 65 anos</span>
+          <span class="audience-tag">Interesse em saúde e bem estar</span>
+          <span class="audience-tag">Interesse em odontologia</span>
+          <span class="audience-tag">Interesse em estética</span>
+          <span class="audience-tag">Renda média a alta</span>
+          <span class="audience-tag">Pais e mães</span>
+        </div>
+      </div>
+
+      <div class="audience-card">
+        <div class="audience-card-header">
+          <div class="audience-card-icon aud-icon-2">🔥</div>
+          <h3>Público Morno (Engajamento)</h3>
+        </div>
+        <p>Quem já viu algum vídeo, interagiu com o perfil do Instagram ou visitou a página. Recebe conteúdo de meio de funil: explicações de procedimentos, depoimentos e bastidores.</p>
+        <div class="audience-tags">
+          <span class="audience-tag">Visualizadores de vídeo 50%+</span>
+          <span class="audience-tag">Engajamento no perfil 90 dias</span>
+          <span class="audience-tag">Visitantes do site</span>
+          <span class="audience-tag">Interação com anúncios</span>
+        </div>
+      </div>
+
+      <div class="audience-card">
+        <div class="audience-card-header">
+          <div class="audience-card-icon aud-icon-3">💬</div>
+          <h3>Público Quente (Conversão)</h3>
+        </div>
+        <p>Quem já assistiu múltiplos vídeos, visitou o perfil mais de uma vez ou clicou em CTAs anteriores. Recebe oferta direta: avaliação gratuita com CTA para WhatsApp.</p>
+        <div class="audience-tags">
+          <span class="audience-tag">Visualizadores de vídeo 75%+</span>
+          <span class="audience-tag">Visitantes de perfil</span>
+          <span class="audience-tag">Clicaram em CTA anterior</span>
+          <span class="audience-tag">Engajamento múltiplo</span>
+        </div>
+      </div>
+
+      <div class="audience-card">
+        <div class="audience-card-header">
+          <div class="audience-card-icon aud-icon-4">🔄</div>
+          <h3>Lookalike (Expansão)</h3>
+        </div>
+        <p>Público semelhante aos melhores pacientes da ANMA. O algoritmo encontra pessoas com perfil parecido ao de quem já converteu. Escala com qualidade mantendo o custo por lead controlado.</p>
+        <div class="audience-tags">
+          <span class="audience-tag">Lookalike 1% de conversões</span>
+          <span class="audience-tag">Lookalike 2% de engajamento</span>
+          <span class="audience-tag">Lookalike de lista de pacientes</span>
+        </div>
+      </div>
     </div>
-    <div class="bars rv" id="barsEl">
-      <div class="bar-row"><span class="bar-lbl">Investido</span><div class="bar-track"><div class="bar-fill inv" id="barInv">R$ 1.500</div></div></div>
-      <div class="bar-row"><span class="bar-lbl">Retorno</span><div class="bar-track"><div class="bar-fill ret" id="barRet">R$ 60.000</div></div></div>
+
+    <div class="audience-geo">
+      <div class="audience-geo-title">Segmentação Geográfica por Raio</div>
+      <div class="geo-zones">
+        <div class="geo-zone">
+          <div class="geo-zone-radius">3km</div>
+          <div class="geo-zone-label">Zona Primária</div>
+          <div class="geo-zone-areas">Carianos, Tapera, Ribeirão da Ilha, Base Aérea. Público que mora a minutos da clínica. Prioridade máxima nas campanhas de conversão.</div>
+        </div>
+        <div class="geo-zone">
+          <div class="geo-zone-radius">8km</div>
+          <div class="geo-zone-label">Zona Secundária</div>
+          <div class="geo-zone-areas">Campeche, Rio Tavares, Costeira do Pirajubaé, Saco dos Limões. Público que aceita deslocamento curto pela qualidade do atendimento.</div>
+        </div>
+        <div class="geo-zone">
+          <div class="geo-zone-radius">15km</div>
+          <div class="geo-zone-label">Zona de Expansão</div>
+          <div class="geo-zone-areas">Centro, Trindade, Lagoa da Conceição, Ingleses. Para campanhas de implante e estética de alto ticket. Paciente viaja pelo diferencial da sedação.</div>
+        </div>
+      </div>
     </div>
-    <div class="roi-block rv"><div class="roi-label">ROI Projetado</div><div class="roi-num">3.900%</div><div class="roi-sub">Para cada <strong>R$ 1</strong> investido, voltam <strong>R$ 40</strong></div></div>
-    <div class="conserv rv"><h4>Cenário conservador</h4><p>Mesmo reduzindo a conversão pela metade (5%) e subindo o CPL para R$ 15, a operação ainda gera <strong style="color:var(--white)">5 pacientes/mês</strong> com faturamento de <strong style="color:var(--white)">R$ 20.000</strong> — retorno de <strong style="color:var(--green)">1.233%</strong>. A margem de segurança é ampla.</p></div>
   </div>
 </section>
 
-<div class="dvd"></div>
-
-<section class="s g-section">
-  <div class="wrap">
-    <div class="rv"><div class="s-num">08</div><div class="s-label">Google Meu Negócio</div>
-    <h2 class="s-title">A vitrine gratuita que<br>trabalha 24 horas</h2>
-    <p class="s-desc">Antes de clicar em qualquer anúncio, o paciente pesquisa no Google. Se o perfil da ANMA não aparece completo — o paciente vai para o concorrente.</p></div>
-    <div class="g-card rv"><h4>Por que isso é urgente?</h4><p>Quando alguém pesquisa "dentista perto de mim" ou "clínica odontológica Carianos", os primeiros resultados são do Google Meu Negócio — antes até dos anúncios pagos. Um perfil otimizado recebe cliques, ligações e rotas diretas todos os dias, sem custo adicional.</p></div>
-    <div class="g-card rv"><h4>O que vamos estruturar</h4><ul class="g-check"><li>Fotos profissionais da clínica, equipe e consultórios</li><li>Descrição otimizada com palavras-chave da região</li><li>Horários de funcionamento sempre atualizados</li><li>Categorias corretas (implantodontia, estética dental)</li><li>Estratégia de avaliações dos pacientes satisfeitos</li><li>Publicações semanais (novidades, dicas)</li><li>Link direto para WhatsApp no perfil</li><li>Respostas a todas as avaliações</li></ul></div>
-    <div class="g-card rv"><h4>Impacto real</h4><p>Perfil otimizado recebe até 7x mais visitas e ligações que perfis incompletos. Para a ANMA — a única clínica completa do Carianos — dominar buscas locais significa que todo morador da região encontra vocês primeiro.</p></div>
+<!-- ==================== PILARES ==================== -->
+<section class="section" style="background: var(--bg-section);">
+  <div class="section-inner fade-in">
+    <div class="section-label">Posicionamento</div>
+    <div class="section-title">Os 3 pilares que sustentam toda a operação</div>
+    <p class="section-desc">Toda campanha, todo criativo e todo script de atendimento gira em torno desses três pilares. Eles definem como a ANMA se posiciona e se diferencia de qualquer concorrente.</p>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon">🦷</div>
+        <h3>Implante sem medo</h3>
+        <p>O principal gerador de receita da operação. Posicionamos o implante como algo tranquilo, seguro e confortável. "Durma e acorde de sorriso novo" elimina a barreira da odontofobia.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">✨</div>
+        <h3>Estética que transforma</h3>
+        <p>Facetas, lentes e harmonização atraem um público que busca transformação. Comunicamos desejo e resultado, não procedimento técnico.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">💤</div>
+        <h3>Sedação consciente</h3>
+        <p>O diferencial emocional mais forte. Remove a objeção do medo, atrai público premium e blinda a clínica da comparação de preço com concorrentes.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<div class="dvd"></div>
+<!-- ==================== FUNIL ==================== -->
+<section class="section funnel-section" id="funil">
+  <div class="section-inner fade-in">
+    <div class="section-label">Funil de Aquisição</div>
+    <div class="section-title">Da atenção ao agendamento em 3 etapas</div>
+    <p class="section-desc">Cada etapa tem um objetivo claro. Não jogamos tráfego para qualquer lugar. Conduzimos o paciente por uma jornada pensada para gerar confiança e converter com ticket alto.</p>
 
-<section class="s">
-  <div class="wrap">
-    <div class="rv"><div class="s-label">Resumo Executivo</div>
-    <h2 class="s-title">Tudo o que essa<br>operação entrega</h2></div>
-    <div class="exec rv"><div class="exec-grid">
-      <div class="exec-col"><h4>Entregáveis Mensais</h4><ul><li>Campanhas Meta Ads (topo, meio e fundo)</li><li>Campanhas Google Ads (pesquisa)</li><li>Criativos e copies estratégicos</li><li>Gestão e otimização semanal</li><li>Scripts de WhatsApp completos</li><li>Relatório mensal de resultados</li><li>Google Meu Negócio estruturado</li></ul></div>
-      <div class="exec-col"><h4>Resultados Esperados</h4><ul><li>~150 leads qualificados / mês</li><li>~15 pacientes fechados / mês</li><li>R$ 60.000 em faturamento potencial</li><li>ROI projetado de 3.900%</li><li>Domínio das buscas locais</li><li>Autoridade digital na região</li><li>Previsibilidade de captação</li></ul></div>
-    </div></div>
+    <div class="funnel-stages">
+      <div class="funnel-stage">
+        <div class="funnel-stage-number">01</div>
+        <span class="funnel-stage-tag tag-blue">Topo de Funil</span>
+        <h3>Captação de Atenção</h3>
+        <p>O paciente ainda não sabe que precisa da ANMA. Aqui criamos percepção de valor e autoridade. Ele vê a clínica, se identifica e começa a confiar.</p>
+        <ul class="funnel-items">
+          <li>Vídeos e Reels com antes e depois reais</li>
+          <li>Conteúdo sobre odontofobia e sedação consciente</li>
+          <li>Bastidores da clínica, tecnologia e estrutura completa</li>
+          <li>Posicionamento: "A única do Carianos com tudo no mesmo lugar"</li>
+        </ul>
+        <div class="funnel-arrow">→</div>
+      </div>
+      <div class="funnel-stage">
+        <div class="funnel-stage-number">02</div>
+        <span class="funnel-stage-tag tag-yellow">Meio de Funil</span>
+        <h3>Consideração e Desejo</h3>
+        <p>O paciente já conhece a ANMA. Agora precisa pensar "isso é pra mim". Mostramos prova social, explicamos procedimentos e removemos objeções.</p>
+        <ul class="funnel-items">
+          <li>Vídeos explicativos: implante sem dor, estética acessível</li>
+          <li>Depoimentos reais de pacientes satisfeitos</li>
+          <li>Conteúdo educativo com as Dras. Mayara e Ana Clara</li>
+          <li>Bastidores do atendimento humanizado</li>
+        </ul>
+        <div class="funnel-arrow">→</div>
+      </div>
+      <div class="funnel-stage">
+        <div class="funnel-stage-number">03</div>
+        <span class="funnel-stage-tag tag-red">Fundo de Funil</span>
+        <h3>Conversão no WhatsApp</h3>
+        <p>O paciente está pronto. Só precisa de um empurrão. Aqui entra a oferta direta com CTA forte e direcionamento para o WhatsApp com script consultivo.</p>
+        <ul class="funnel-items">
+          <li>Campanhas de conversão para WhatsApp direto</li>
+          <li>Público: quem já assistiu vídeos e interagiu com o perfil</li>
+          <li>Oferta: avaliação personalizada ou diagnóstico completo</li>
+          <li>CTA: "Agende sua avaliação pelo WhatsApp"</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="closer"><div class="rv"><h2>A ANMA já transforma sorrisos<br>há 10 anos. <span class="gold">Agora, o Sul da<br>Ilha inteiro vai saber disso.</span></h2><p>Planejamento preparado com exclusividade para ANMA Odontologia.</p></div></section>
+<!-- ==================== META ADS DETALHADO ==================== -->
+<section class="section meta-section" id="meta">
+  <div class="section-inner fade-in">
+    <div class="section-label">Anúncios no Meta Ads</div>
+    <div class="section-title">Estrutura completa de campanhas no Instagram e Facebook</div>
+    <p class="section-desc">R$ 1.100 mensais distribuídos em 3 camadas de campanha. Cada uma com objetivo, público, formato e métrica de sucesso definidos.</p>
 
-<footer class="footer"><div class="f-brand">Planejamento Estratégico de Tráfego</div><div class="f-sub">Documento confidencial · Abril 2026</div></footer>
+    <div class="meta-overview">
+      <div class="meta-stat">
+        <div class="meta-stat-val">R$1.100</div>
+        <div class="meta-stat-lbl">Budget Mensal</div>
+      </div>
+      <div class="meta-stat">
+        <div class="meta-stat-val">3</div>
+        <div class="meta-stat-lbl">Campanhas Ativas</div>
+      </div>
+      <div class="meta-stat">
+        <div class="meta-stat-val">6+</div>
+        <div class="meta-stat-lbl">Conjuntos de Anúncio</div>
+      </div>
+      <div class="meta-stat">
+        <div class="meta-stat-val">12+</div>
+        <div class="meta-stat-lbl">Criativos Rodando</div>
+      </div>
+      <div class="meta-stat">
+        <div class="meta-stat-val">R$8-12</div>
+        <div class="meta-stat-lbl">CPL Estimado</div>
+      </div>
+    </div>
+
+    <div class="meta-campaigns">
+      <!-- TOPO -->
+      <div class="meta-campaign-card camp-topo">
+        <span class="meta-camp-tag tag-blue">Campanha 01 · Topo</span>
+        <h3>Reconhecimento e Autoridade</h3>
+        <p>Colocar a ANMA na mente de quem ainda não conhece. Gerar visualizações de vídeo e construir audiências de remarketing para as próximas etapas.</p>
+        <div class="meta-camp-details">
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Objetivo</span>
+            <span class="meta-camp-detail-value">Visualização de Vídeo</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Posicionamento</span>
+            <span class="meta-camp-detail-value">Reels + Stories + Feed</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Público</span>
+            <span class="meta-camp-detail-value">Frio + Lookalike 1%</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Formato</span>
+            <span class="meta-camp-detail-value">Vídeos 15s a 60s</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Budget</span>
+            <span class="meta-camp-detail-value">~R$ 350/mês</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Métrica chave</span>
+            <span class="meta-camp-detail-value">CPV (Custo por View) + ThruPlay</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEIO -->
+      <div class="meta-campaign-card camp-meio">
+        <span class="meta-camp-tag tag-yellow">Campanha 02 · Meio</span>
+        <h3>Engajamento e Consideração</h3>
+        <p>Transformar quem já assistiu vídeos em público engajado. Depoimentos, explicações de procedimentos e prova social que gera o pensamento "isso é pra mim".</p>
+        <div class="meta-camp-details">
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Objetivo</span>
+            <span class="meta-camp-detail-value">Engajamento + Tráfego para Perfil</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Posicionamento</span>
+            <span class="meta-camp-detail-value">Reels + Feed + Explore</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Público</span>
+            <span class="meta-camp-detail-value">Viewers 50%+ e engajadores</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Formato</span>
+            <span class="meta-camp-detail-value">Depoimentos + Explicativos</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Budget</span>
+            <span class="meta-camp-detail-value">~R$ 300/mês</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Métrica chave</span>
+            <span class="meta-camp-detail-value">Engajamento + Visita de perfil</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FUNDO -->
+      <div class="meta-campaign-card camp-fundo">
+        <span class="meta-camp-tag tag-red">Campanha 03 · Fundo</span>
+        <h3>Conversão para WhatsApp</h3>
+        <p>O momento do fechamento. Público que já conhece, já engajou e agora recebe oferta direta. CTA claro para iniciar conversa no WhatsApp com a equipe.</p>
+        <div class="meta-camp-details">
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Objetivo</span>
+            <span class="meta-camp-detail-value">Mensagens (WhatsApp)</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Posicionamento</span>
+            <span class="meta-camp-detail-value">Feed + Stories</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Público</span>
+            <span class="meta-camp-detail-value">Viewers 75%+ / visitou perfil</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Formato</span>
+            <span class="meta-camp-detail-value">Imagem + Vídeo curto com CTA</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Budget</span>
+            <span class="meta-camp-detail-value">~R$ 450/mês</span>
+          </div>
+          <div class="meta-camp-detail">
+            <span class="meta-camp-detail-label">Métrica chave</span>
+            <span class="meta-camp-detail-value">CPL + Mensagens iniciadas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="meta-structure">
+      <div class="meta-structure-title">Estrutura de Otimização Contínua</div>
+      <div class="meta-struct-grid">
+        <div class="meta-struct-item">
+          <h4>Teste de Criativos</h4>
+          <p>Cada campanha roda com 3 a 4 criativos simultâneos. A cada 7 dias, o criativo com pior desempenho é pausado e substituído por um novo. Isso mantém o custo por lead baixo e evita fadiga de anúncio.</p>
+        </div>
+        <div class="meta-struct-item">
+          <h4>Escala por Público</h4>
+          <p>Quando um conjunto de anúncio encontra CPL abaixo de R$ 10, aumentamos o investimento gradualmente (20% a cada 3 dias). Públicos que não performam são pausados sem desperdício.</p>
+        </div>
+        <div class="meta-struct-item">
+          <h4>Relatório Semanal</h4>
+          <p>Toda semana vocês recebem um resumo com: leads gerados, custo por lead, criativos que mais performaram e próximos passos. Transparência total sobre onde cada real está indo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HOOKS ==================== -->
+<section class="section hooks-section" id="criativos">
+  <div class="section-inner fade-in">
+    <div class="section-label">Criativos e Hooks</div>
+    <div class="section-title">Ganchos que capturam atenção e geram ação</div>
+    <p class="section-desc">Cada gancho é pensado para uma etapa do funil. Nada genérico, nada de "sorriso perfeito". Comunicamos o que realmente importa para quem tem medo, vergonha ou pressa.</p>
+
+    <div class="hooks-grid">
+      <div class="hook-card">
+        <div class="hook-type">Hook Principal · Sedação</div>
+        <div class="hook-text">"Você tem medo de dentista? Na ANMA, você dorme e acorda de sorriso novo. Sedação consciente para quem quer conforto total."</div>
+        <div class="hook-context">Formato: Reels/Stories com a Dra. falando direto para câmera na sala de atendimento. Mostra a poltrona, o ambiente acolhedor, e finaliza com paciente sorrindo pós procedimento.</div>
+        <div class="hook-funnel-tag">Topo de Funil</div>
+      </div>
+      <div class="hook-card">
+        <div class="hook-type">Hook Estrutura Completa</div>
+        <div class="hook-text">"A única clínica do Carianos com todas as especialidades e Raio X no mesmo lugar. Sem encaminhamentos, sem idas e vindas."</div>
+        <div class="hook-context">Formato: Tour pela clínica com música suave. Mostra cada consultório, equipamento de Raio X, e equipe atendendo. Texto na tela acompanhando.</div>
+        <div class="hook-funnel-tag">Topo de Funil</div>
+      </div>
+      <div class="hook-card">
+        <div class="hook-type">Hook Implante</div>
+        <div class="hook-text">"Você adiou seu implante por medo da cirurgia? Esse é o formato que te faz mudar de ideia. Sem dor, com sedação, e acompanhamento completo."</div>
+        <div class="hook-context">Formato: Vídeo explicativo da Dra. com imagens do procedimento (bastidores leves). Linguagem simples. Paciente aparece no final sorrindo com o resultado.</div>
+        <div class="hook-funnel-tag">Meio de Funil</div>
+      </div>
+      <div class="hook-card">
+        <div class="hook-type">Hook Prova Social</div>
+        <div class="hook-text">"Eu tinha vergonha de sorrir. Depois de 3 meses na ANMA, eu não paro mais de sorrir."</div>
+        <div class="hook-context">Formato: Depoimento real em vídeo. Paciente contando sua história com emoção genuína. Cortes com imagens do antes e depois. Encerra com CTA para avaliação.</div>
+        <div class="hook-funnel-tag">Meio de Funil</div>
+      </div>
+      <div class="hook-card">
+        <div class="hook-type">Hook Conversão Direta</div>
+        <div class="hook-text">"Últimas vagas para avaliação com a Dra. Mayara nesta semana. Diagnóstico completo com Raio X incluso. Chame no WhatsApp agora."</div>
+        <div class="hook-context">Formato: Stories ou Feed com imagem estática da Dra. + texto com urgência. Design alinhado à identidade visual da ANMA. Link direto para WhatsApp.</div>
+        <div class="hook-funnel-tag">Fundo de Funil</div>
+      </div>
+      <div class="hook-card">
+        <div class="hook-type">Hook Família</div>
+        <div class="hook-text">"Seu filho tem medo de ir ao dentista? O ambiente faz diferença. Na ANMA, cuidamos de toda a família em um só lugar."</div>
+        <div class="hook-context">Formato: Vídeo curto mostrando a sala infantil decorada, a Dra. atendendo criança com carinho. Tom acolhedor e leve. Ideal para mães e pais da região.</div>
+        <div class="hook-funnel-tag">Topo de Funil</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VÍDEOS ==================== -->
+<section class="section videos-section" id="videos">
+  <div class="section-inner fade-in">
+    <div class="section-label">Modelos de Vídeo</div>
+    <div class="section-title">Formatos de conteúdo para cada etapa do funil</div>
+    <p class="section-desc">Cada formato tem um propósito. Do vídeo que gera reconhecimento até o que fecha paciente no WhatsApp.</p>
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="video-funnel-badge badge-topo">Topo</div>
+          <div class="video-thumb-icon">▶</div>
+          <div class="video-thumb-label">Formato 01</div>
+        </div>
+        <div class="video-body">
+          <h4>Tour pela Clínica</h4>
+          <p>Dra. caminhando pela clínica, mostrando consultórios, equipamentos, Raio X panorâmico, sala infantil. Narração: "Tudo o que sua família precisa, em um só lugar."</p>
+          <div class="video-format">Reels 30s a 60s</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="video-funnel-badge badge-topo">Topo</div>
+          <div class="video-thumb-icon">▶</div>
+          <div class="video-thumb-label">Formato 02</div>
+        </div>
+        <div class="video-body">
+          <h4>POV: Medo de Dentista</h4>
+          <p>Vídeo em primeira pessoa chegando na clínica nervoso. Recepção acolhedora, explicação da sedação, e paciente saindo tranquilo. Narrativa emocional.</p>
+          <div class="video-format">Reels 30s a 45s</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="video-funnel-badge badge-topo">Topo</div>
+          <div class="video-thumb-icon">▶</div>
+          <div class="video-thumb-label">Formato 03</div>
+        </div>
+        <div class="video-body">
+          <h4>Dia a Dia da Dra.</h4>
+          <p>Bastidores reais: chegando cedo, se preparando, atendendo com carinho. Mostra o lado humano. Gera conexão e empatia com quem assiste.</p>
+          <div class="video-format">Reels 15s a 30s</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="video-funnel-badge badge-meio">Meio</div>
+          <div class="video-thumb-icon">▶</div>
+          <div class="video-thumb-label">Formato 04</div>
+        </div>
+        <div class="video-body">
+          <h4>Explicativo: Implante com Sedação</h4>
+          <p>Dra. explicando passo a passo como funciona o implante com sedação. Linguagem simples, sem termos técnicos. "Você dorme, a gente cuida de tudo."</p>
+          <div class="video-format">Reels 45s a 90s</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="video-funnel-badge badge-meio">Meio</div>
+          <div class="video-thumb-icon">▶</div>
+          <div class="video-thumb-label">Formato 05</div>
+        </div>
+        <div class="video-body">
+          <h4>Depoimento de Paciente</h4>
+          <p>Paciente real contando como era antes e como se sente agora. Filmado na própria clínica, com iluminação natural. Autenticidade acima de tudo.</p>
+          <div class="video-format">Reels 30s a 60s</div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb">
+          <div class="video-funnel-badge badge-fundo">Fundo</div>
+          <div class="video-thumb-icon">▶</div>
+          <div class="video-thumb-label">Formato 06</div>
+        </div>
+        <div class="video-body">
+          <h4>CTA Direto: Avaliação</h4>
+          <p>Vídeo curto e objetivo. Dra. olhando para câmera: "Vagas abertas para avaliação completa com Raio X esta semana. Toque no link e agende pelo WhatsApp."</p>
+          <div class="video-format">Stories 15s</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SCRIPT ==================== -->
+<section class="section script-section" id="atendimento">
+  <div class="section-inner fade-in">
+    <div class="section-label">Método de Atendimento</div>
+    <div class="section-title">Script consultivo de WhatsApp</div>
+    <p class="section-desc">O atendimento é onde a maioria das clínicas perde dinheiro. Aqui, cada mensagem tem um propósito: qualificar, acolher e converter. Sem parecer vendedor. Parecendo parceiro de saúde.</p>
+
+    <div class="script-tabs">
+      <div class="script-tab active" onclick="showTab('tab1', this)">Primeiro Contato</div>
+      <div class="script-tab" onclick="showTab('tab2', this)">Qualificação</div>
+      <div class="script-tab" onclick="showTab('tab3', this)">Quebra de Objeções</div>
+      <div class="script-tab" onclick="showTab('tab4', this)">Follow Up</div>
+      <div class="script-tab" onclick="showTab('tab5', this)">Recuperação</div>
+      <div class="script-tab" onclick="showTab('tab6', this)">Pós Agendamento</div>
+    </div>
+
+    <div class="script-panel active" id="tab1">
+      <div class="chat-flow">
+        <div class="chat-bubble">
+          <div class="chat-bubble-label patient">Paciente</div>
+          <div class="chat-bubble-content patient-msg">Oi, vi o anúncio de vocês sobre implante. Queria saber mais informações.</div>
+        </div>
+        <div class="chat-bubble">
+          <div class="chat-bubble-label clinic">ANMA Odontologia</div>
+          <div class="chat-bubble-content clinic-msg">Olá! 😊 Que bom que nos encontrou! Sou a [nome], da equipe ANMA. Antes de mais nada, como você gostaria de ser chamado(a)?</div>
+        </div>
+        <div class="chat-bubble">
+          <div class="chat-bubble-content clinic-msg">Aqui na ANMA trabalhamos com implantes de forma muito tranquila. Inclusive, oferecemos atendimento com sedação consciente, ideal para quem quer conforto total durante o procedimento. Você gostaria de agendar uma avaliação com a Dra. Mayara ou com a Dra. Ana Clara? A avaliação inclui Raio X panorâmico, sem custo adicional. 🦷</div>
+        </div>
+      </div>
+      <div class="script-note">
+        <strong>Regra de ouro:</strong> Responder em até 5 minutos. Primeiro contato define a percepção de toda a experiência. Use o nome do paciente sempre que possível. Demonstre acolhimento antes de falar em preço.
+      </div>
+    </div>
+
+    <div class="script-panel" id="tab2">
+      <div class="chat-flow">
+        <div class="chat-bubble">
+          <div class="chat-bubble-label clinic">ANMA Odontologia</div>
+          <div class="chat-bubble-content clinic-msg">Para que a Dra. já se prepare para te atender da melhor forma, posso te fazer algumas perguntinhas rápidas?</div>
+        </div>
+        <div class="chat-bubble">
+          <div class="chat-bubble-content clinic-msg">1. Qual a principal questão que te trouxe até nós? (implante, estética, dor, checkup geral)<br><br>2. Há quanto tempo está pensando em resolver isso?<br><br>3. Já fez alguma avaliação em outra clínica?</div>
+        </div>
+      </div>
+      <div class="script-note">
+        <strong>Objetivo:</strong> Entender urgência, tipo de procedimento e perfil financeiro (indiretamente). Quem já pesquisou em outro lugar e não fechou geralmente tem objeção de preço ou medo. Identificar isso muda toda a abordagem.
+      </div>
+    </div>
+
+    <div class="script-panel" id="tab3">
+      <div class="chat-flow">
+        <div class="chat-bubble">
+          <div class="chat-bubble-label patient">Paciente</div>
+          <div class="chat-bubble-content patient-msg">Achei um pouco caro... vou pensar melhor.</div>
+        </div>
+        <div class="chat-bubble">
+          <div class="chat-bubble-label clinic">ANMA Odontologia</div>
+          <div class="chat-bubble-content clinic-msg">Entendo completamente, [nome]. Investir na saúde bucal é uma decisão importante. Só quero te tranquilizar: a avaliação com a Dra. não tem custo e não gera nenhum compromisso. Ela vai te mostrar exatamente o que precisa ser feito e as opções de condições de pagamento que se encaixam no seu momento. Muitos pacientes nossos ficam surpresos com a acessibilidade quando veem as opções. Que tal marcarmos pelo menos a avaliação? 😊</div>
+        </div>
+      </div>
+      <div class="script-note">
+        <strong>Objeção de medo:</strong> "Você sabia que na ANMA temos sedação consciente? Você literalmente dorme durante o procedimento. Zero dor, zero ansiedade. A Dra. vai te explicar tudo na avaliação."<br><br><strong>Objeção de tempo:</strong> "Entendo que sua agenda é corrida. Por isso oferecemos horários flexíveis pela manhã e tarde. Qual turno funciona melhor para você?"
+      </div>
+    </div>
+
+    <div class="script-panel" id="tab4">
+      <div class="chat-flow">
+        <div class="chat-bubble">
+          <div class="chat-bubble-label clinic">ANMA Odontologia</div>
+          <div class="chat-bubble-content clinic-msg">Oi [nome]! Passando para saber como você está. 😊 Lembrei que conversamos sobre [procedimento] e queria saber se conseguiu pensar sobre a avaliação. A Dra. [nome] tem alguns horários disponíveis essa semana ainda. Quer que eu reserve um pra você?</div>
+        </div>
+      </div>
+      <div class="script-note">
+        <strong>Timing do Follow Up:</strong> Primeiro follow up: 24h após o primeiro contato. Segundo follow up: 3 dias depois. Terceiro follow up: 7 dias depois (com conteúdo de valor, como depoimento de paciente ou vídeo explicativo). Depois disso, entra na lista de nutrição mensal.
+      </div>
+    </div>
+
+    <div class="script-panel" id="tab5">
+      <div class="chat-flow">
+        <div class="chat-bubble">
+          <div class="chat-bubble-label clinic">ANMA Odontologia</div>
+          <div class="chat-bubble-content clinic-msg">Oi [nome], tudo bem? Aqui é a [nome] da ANMA Odontologia. Faz um tempinho que a gente conversou e eu queria saber como está a questão do seu [procedimento]. A Dra. [nome] lançou condições especiais para este mês para casos como o seu. Posso te contar mais?</div>
+        </div>
+      </div>
+      <div class="script-note">
+        <strong>Quando usar:</strong> Para pacientes que sumiram após primeiro contato ou que não compareceram à avaliação agendada. A mensagem precisa ser personalizada. Nunca genérica. Mencione o procedimento específico que a pessoa buscou. Isso mostra que vocês se importam e lembram do paciente.
+      </div>
+    </div>
+
+    <div class="script-panel" id="tab6">
+      <div class="chat-flow">
+        <div class="chat-bubble">
+          <div class="chat-bubble-label clinic">ANMA Odontologia</div>
+          <div class="chat-bubble-content clinic-msg">Olá [nome]! 🎉 Sua avaliação com a Dra. [nome] está confirmada para [dia] às [horário]. Nosso endereço: Rua João Sallum, 65, Carianos, Florianópolis. Chegar 10 minutinhos antes para a recepção te acomodar com calma, combinado? Qualquer dúvida, estamos aqui. Até lá!</div>
+        </div>
+      </div>
+      <div class="script-note">
+        <strong>Lembretes automáticos:</strong> Confirmação imediata após agendamento. Lembrete 24h antes. Lembrete 2h antes. Isso reduz faltas em até 40%. Paciente que se sente acolhido antes de chegar na clínica já entra com outra postura.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== QUALIFICAÇÃO ==================== -->
+<section class="section qual-section">
+  <div class="section-inner fade-in">
+    <div class="section-label">Filtragem de Leads</div>
+    <div class="section-title">Método de qualificação que separa curiosos de pacientes reais</div>
+    <p class="section-desc">Gerar 200 leads que não fecham é prejuízo. Nosso método filtra desde o primeiro contato para garantir que a secretária só investe tempo em quem realmente vai agendar.</p>
+    <div class="qual-flow">
+      <div class="qual-step">
+        <div class="qual-step-num">1</div>
+        <h4>Entrada via WhatsApp</h4>
+        <p>Lead chega pelo anúncio. Resposta automática em até 2 minutos com mensagem de boas vindas personalizada.</p>
+      </div>
+      <div class="qual-step">
+        <div class="qual-step-num">2</div>
+        <h4>Perguntas Filtro</h4>
+        <p>Tipo de procedimento, nível de urgência e se já pesquisou em outro lugar. Três perguntas que revelam tudo.</p>
+      </div>
+      <div class="qual-step">
+        <div class="qual-step-num">3</div>
+        <h4>Classificação</h4>
+        <p>Lead quente (agenda direto), morno (precisa de nutrição) ou frio (entra na base de remarketing para reativação futura).</p>
+      </div>
+      <div class="qual-step">
+        <div class="qual-step-num">4</div>
+        <h4>Agendamento</h4>
+        <p>Leads quentes já saem do WhatsApp com dia, horário e confirmação. Sem enrolação, sem perda de interesse.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DISTRIBUIÇÃO ==================== -->
+<section class="section dist-section">
+  <div class="section-inner fade-in">
+    <div class="section-label">Distribuição de Investimento</div>
+    <div class="section-title">Cada real investido com propósito claro</div>
+    <p class="section-desc">R$ 1.500/mês divididos estrategicamente entre Meta Ads (geração de demanda e escala) e Google Ads (captura de intenção de quem já está buscando).</p>
+    <div class="dist-grid">
+      <div class="dist-platform">
+        <div class="dist-platform-header">
+          <div class="dist-platform-icon icon-meta">M</div>
+          <div>
+            <h3>Meta Ads</h3>
+            <div class="dist-platform-budget">R$ 1.100/mês</div>
+          </div>
+        </div>
+        <div class="dist-campaign">
+          <h4>Campanha de Reconhecimento</h4>
+          <p>Vídeos e Reels para gerar autoridade. Alcança público frio que ainda não conhece a ANMA. Fortalece o perfil do Instagram e cria base de remarketing.</p>
+          <span class="dist-campaign-tag tag-blue">Topo</span>
+        </div>
+        <div class="dist-campaign">
+          <h4>Campanha de Engajamento</h4>
+          <p>Conteúdo educativo e prova social para quem já interagiu. Transforma interesse em intenção com vídeos explicativos e depoimentos.</p>
+          <span class="dist-campaign-tag tag-yellow">Meio</span>
+        </div>
+        <div class="dist-campaign">
+          <h4>Campanha de Conversão</h4>
+          <p>Foco em gerar mensagens no WhatsApp. Público: quem viu vídeos, interagiu com o perfil ou visitou o site. CTA direto para agendamento.</p>
+          <span class="dist-campaign-tag tag-red">Fundo</span>
+        </div>
+      </div>
+      <div class="dist-platform">
+        <div class="dist-platform-header">
+          <div class="dist-platform-icon icon-google">G</div>
+          <div>
+            <h3>Google Ads</h3>
+            <div class="dist-platform-budget">R$ 400/mês</div>
+          </div>
+        </div>
+        <div class="dist-campaign">
+          <h4>Campanha: Implante</h4>
+          <p>Palavras chave de alta intenção para quem já está buscando implante dentário na região de Florianópolis e Carianos. Lead que chega pelo Google já quer comprar.</p>
+          <span class="dist-campaign-tag tag-red">Fundo Puro</span>
+        </div>
+        <div class="dist-campaign">
+          <h4>Campanha: Estética Dental</h4>
+          <p>Captura buscas por lente de contato dental, facetas, clareamento. Público que busca transformação e está comparando opções na região.</p>
+          <span class="dist-campaign-tag tag-red">Fundo Puro</span>
+        </div>
+        <div class="dist-campaign">
+          <h4>Campanha: Institucional</h4>
+          <p>Presença para buscas por "dentista Carianos", "clínica odontológica Florianópolis". Garante que a ANMA aparece quando alguém busca diretamente.</p>
+          <span class="dist-campaign-tag tag-red">Fundo Puro</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ROI ==================== -->
+<section class="section roi-section" id="roi">
+  <div class="section-inner fade-in">
+    <div class="section-label">Projeção Financeira</div>
+    <div class="section-title">Os números que sustentam esta operação</div>
+    <p class="section-desc">Projeção conservadora baseada em dados reais de mercado. CPL de R$ 10, taxa de conversão de 10% e ticket médio estimado de R$ 4.000 para implantes e estética.</p>
+    <div class="roi-grid">
+      <div class="roi-card">
+        <div class="roi-value">R$1.5K</div>
+        <div class="roi-label">Investimento Mensal Total</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-value">150</div>
+        <div class="roi-label">Leads Qualificados/Mês</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-value">15</div>
+        <div class="roi-label">Pacientes Convertidos/Mês</div>
+      </div>
+      <div class="roi-card">
+        <div class="roi-value">R$60K</div>
+        <div class="roi-label">Receita Projetada/Mês</div>
+      </div>
+    </div>
+    <div class="roi-chart">
+      <div class="roi-chart-title">Retorno sobre Investimento</div>
+      <div class="roi-chart-sub">Projeção mensal com base no investimento de R$ 1.500</div>
+      <div class="roi-bar-group">
+        <div class="roi-bar-item">
+          <div class="roi-bar-label">Investimento</div>
+          <div class="roi-bar-track"><div class="roi-bar-fill invest" data-width="3%"></div></div>
+          <div class="roi-bar-value">R$1.5K</div>
+        </div>
+        <div class="roi-bar-item">
+          <div class="roi-bar-label">Receita Gerada</div>
+          <div class="roi-bar-track"><div class="roi-bar-fill revenue" data-width="80%"></div></div>
+          <div class="roi-bar-value">R$60K</div>
+        </div>
+        <div class="roi-bar-item">
+          <div class="roi-bar-label">ROI</div>
+          <div class="roi-bar-track"><div class="roi-bar-fill roi" data-width="100%"></div></div>
+          <div class="roi-bar-value" style="color: #66BB6A;">3.900%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GMB ==================== -->
+<section class="section gmb-section" id="google">
+  <div class="section-inner fade-in">
+    <div class="section-label">Presença Local</div>
+    <div class="section-title">Google Meu Negócio: a vitrine que trabalha 24h</div>
+    <p class="section-desc">Antes de clicar em qualquer anúncio, o paciente pesquisa "dentista perto de mim". Se o perfil da ANMA não estiver impecável, ele vai para o concorrente.</p>
+    <div class="gmb-grid">
+      <div class="gmb-card">
+        <h3>Por que isso é essencial</h3>
+        <p>O Google Meu Negócio é o primeiro ponto de contato para quem busca serviços locais. Um perfil otimizado aumenta a confiança, melhora o posicionamento nas buscas e gera ligações e rotas diretas sem custo por clique.</p>
+        <ul class="gmb-checklist">
+          <li><span class="gmb-check">✓</span>46% das buscas no Google têm intenção local</li>
+          <li><span class="gmb-check">✓</span>Pacientes confiam em avaliações tanto quanto em indicações pessoais</li>
+          <li><span class="gmb-check">✓</span>Perfil completo recebe 7x mais cliques que perfil incompleto</li>
+          <li><span class="gmb-check">✓</span>Fotos reais da clínica aumentam solicitações de rota em até 42%</li>
+        </ul>
+      </div>
+      <div class="gmb-card">
+        <h3>O que vamos estruturar</h3>
+        <p>Otimização completa do perfil para que a ANMA domine as buscas locais no Carianos e regiões próximas.</p>
+        <ul class="gmb-checklist">
+          <li><span class="gmb-check">✓</span>Fotos profissionais: fachada, recepção, consultórios, equipe e equipamentos</li>
+          <li><span class="gmb-check">✓</span>Descrição otimizada com palavras chave relevantes para a região</li>
+          <li><span class="gmb-check">✓</span>Categorias corretas: Clínica Odontológica, Implantodontista, Dentista Estético</li>
+          <li><span class="gmb-check">✓</span>Horários, endereço e telefone sempre atualizados</li>
+          <li><span class="gmb-check">✓</span>Serviços listados individualmente (implante, estética, ortodontia, sedação)</li>
+          <li><span class="gmb-check">✓</span>Estratégia de avaliações: solicitar reviews de pacientes satisfeitos após atendimento</li>
+          <li><span class="gmb-check">✓</span>Posts semanais com novidades, promoções e conteúdo educativo</li>
+          <li><span class="gmb-check">✓</span>Respostas personalizadas a todas as avaliações recebidas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="footer-brand">ANMA Odontologia</div>
+  <p>Planejamento Estratégico para Escala com Tráfego Pago · Florianópolis, SC · Abril 2026</p>
+</footer>
 
 <script>
-document.querySelectorAll('.tbtn').forEach(b=>{b.addEventListener('click',()=>{document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.tab-p').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on')})});
-const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('show');io.unobserve(x.target)}})},{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const barObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){document.getElementById('barInv').classList.add('show');setTimeout(()=>document.getElementById('barRet').classList.add('show'),300);barObs.unobserve(x.target)}})},{threshold:.3});
-const bE=document.getElementById('barsEl');if(bE)barObs.observe(bE);
+// Tab switching
+function showTab(tabId, el) {
+  document.querySelectorAll('.script-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.script-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  el.classList.add('active');
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      if (entry.target.querySelector('.roi-bar-fill')) {
+        setTimeout(() => {
+          entry.target.querySelectorAll('.roi-bar-fill').forEach(bar => {
+            bar.style.width = bar.dataset.width;
+          });
+        }, 300);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Nav hide/show
+let lastScroll = 0;
+const nav = document.querySelector('.nav');
+window.addEventListener('scroll', () => {
+  const current = window.pageYOffset;
+  if (current > lastScroll && current > 100) {
+    nav.style.transform = 'translateY(-100%)';
+  } else {
+    nav.style.transform = 'translateY(0)';
+  }
+  lastScroll = current;
+});
+
+// Instagram grid with real content descriptions
+const instaContent = [
+  { label: 'Prazer, Dra. Mayara Rocha · Especialista em Prótese Dentária', color: 'linear-gradient(135deg, #C4A265, #8B6914)' },
+  { label: 'Nossas Especialidades · Estrutura completa', color: 'linear-gradient(135deg, #2D2D2D, #1A1A1A)' },
+  { label: 'Prazer, Dra. Ana Clara · Endodontia e Ortodontia', color: 'linear-gradient(135deg, #C4A265, #A8884E)' },
+  { label: 'Atendimento com Sedação · Novidade ANMA', color: 'linear-gradient(135deg, #FAF7F2, #D4B87A)' },
+  { label: 'Sala infantil · Cuidado com toda a família', color: 'linear-gradient(135deg, #6BA3D6, #2D6EB5)' },
+  { label: 'Seu filho tem medo de dentista? O ambiente faz diferença', color: 'linear-gradient(135deg, #3A3532, #6B6560)' },
+  { label: 'Implante por medo da cirurgia? Conheça a sedação', color: 'linear-gradient(135deg, #1A1A1A, #C4A265)' },
+  { label: 'Floripa faz 353 anos · A gente faz parte dessa história', color: 'linear-gradient(135deg, #D4B87A, #E8C99B)' },
+  { label: 'Janeiro Branco · Saúde mental no seu sorriso', color: 'linear-gradient(135deg, #FAF7F2, #E0D5C5)' },
+  { label: 'Somos Mulheres · Protagonismo feminino na odontologia', color: 'linear-gradient(135deg, #C4A265, #2D2D2D)' },
+];
+
+const grid = document.getElementById('instaGridContainer');
+instaContent.forEach(item => {
+  const div = document.createElement('div');
+  div.className = 'insta-grid-item';
+  div.style.background = item.color;
+  div.innerHTML = '<div class="insta-grid-label">' + item.label + '</div>';
+  grid.appendChild(div);
+});
 </script>
+
 </body>
 </html>
